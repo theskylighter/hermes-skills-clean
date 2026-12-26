@@ -1,0 +1,29 @@
+{
+  "cover_style": "badge",
+  "bullet": "•",
+  "sections": [
+    "cover",
+    "brief",
+    "places",
+    "days",
+    "accommodation",
+    "pricing",
+    "inclusions_exclusions",
+    "info",
+    "points_to_note",
+    "payment",
+    "terms",
+    "contact"
+  ],
+  "inclusions": [
+    "Transfers and sightseeing as per itinerary",
+    "Hotel accommodation",
+    "Meals as listed in the itinerary"
+  ],
+  "exclusions": [
+    "Flights / train fare unless listed.",
+    "Entry tickets and optional activities.",
+    "Personal expenses, tips and travel insurance.",
+    "Anything not specifically listed under inclusions."
+  ]
+}

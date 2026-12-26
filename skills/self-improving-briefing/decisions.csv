@@ -1,0 +1,7 @@
+link_id,decision,notes
+1,adopt,"Switched to Moondream2 for local vision; 1.86B fits 4GB VRAM"
+3,wait,"LangGraph leads but AutoGen 0.4 closing gap; revisit in 4 weeks"
+4,adopt,"Added ruff to pre-commit + CI; 40% faster lint runs"
+5,adopt,"Migrated vault to LaTeX math + mermaid; fixed Obsidian render issues"
+7,wait,"QLoRA promising but tooling (Unsloth) needs maturity on 4GB"
+8,adopt,"Added CoCubes pattern drills to daily DSA; matched 3 OA questions"

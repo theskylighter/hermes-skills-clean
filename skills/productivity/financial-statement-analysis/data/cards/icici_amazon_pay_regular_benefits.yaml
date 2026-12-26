@@ -1,0 +1,18 @@
+- category: Amazon.in
+  reward_rate: 3.0
+  reward_type: cashback
+  conditions:
+    min_spend: 0
+    max_cap_monthly: 0
+- category: Amazon Pay Partners
+  reward_rate: 2.0
+  reward_type: cashback
+  conditions:
+    min_spend: 0
+    max_cap_monthly: 0
+- category: All other spends
+  reward_rate: 1.0
+  reward_type: cashback
+  conditions:
+    min_spend: 0
+    max_cap_monthly: 0

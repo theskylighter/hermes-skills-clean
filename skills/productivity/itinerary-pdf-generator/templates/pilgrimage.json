@@ -1,0 +1,30 @@
+{
+  "cover_style": "badge",
+  "bullet": "•",
+  "sections": [
+    "cover",
+    "brief",
+    "places",
+    "days",
+    "accommodation",
+    "pricing",
+    "inclusions_exclusions",
+    "info",
+    "points_to_note",
+    "payment",
+    "terms",
+    "contact"
+  ],
+  "inclusions": [
+    "Transportation from pickup point and return drop",
+    "Hotel accommodation",
+    "Meals as listed in the itinerary",
+    "Sightseeing and temple visits mentioned in the itinerary, subject to access and local conditions."
+  ],
+  "exclusions": [
+    "Lunch, snacks and beverages unless listed.",
+    "Ropeway, pony, palki and special darshan charges.",
+    "Personal expenses, tips and travel insurance.",
+    "Anything not specifically listed under inclusions."
+  ]
+}

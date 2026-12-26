@@ -1,0 +1,6 @@
+- category: All UPI spends
+  reward_rate: 1.0
+  reward_type: cashback
+  conditions:
+    min_spend: 0
+    max_cap_monthly: 200

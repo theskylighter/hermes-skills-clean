@@ -1,0 +1,26 @@
+{
+  "slice_2615": {
+    "name": "Slice",
+    "bank": "slice",
+    "last4": "2615",
+    "aliases": [],
+    "due_day": 4,
+    "statement_day": 19
+  },
+  "icici_5939": {
+    "name": "ICICI Amazon Pay",
+    "bank": "icici",
+    "last4": "5939",
+    "aliases": ["icici_5665"],
+    "due_day": 6,
+    "statement_day": 19
+  },
+  "sbi_70": {
+    "name": "SBI Card",
+    "bank": "sbi",
+    "last4": "70",
+    "aliases": ["sbi_XX70", "icici_XX70"],
+    "due_day": 10,
+    "statement_day": 20
+  }
+}

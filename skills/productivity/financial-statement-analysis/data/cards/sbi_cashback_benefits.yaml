@@ -1,0 +1,9 @@
+- category: All spends
+  reward_rate: 5.0
+  reward_type: cashback
+  conditions:
+    min_spend: 0
+    max_cap_monthly: 5000
+    excludes:
+    - fuel
+    - wallet_load

@@ -1,0 +1,22 @@
+{
+  "mode": "strict",
+  "layers": ["integrity", "provenance", "vision"],
+  "vision": {
+    "backends": ["moondream", "gemini"],
+    "moondream": {
+      "url": "http://localhost:11434",
+      "model": "moondream",
+      "timeout_s": 120
+    },
+    "gemini": {
+      "model": "gemini-2.5-flash",
+      "timeout_s": 60
+    },
+    "lexicon_path": "vision_lexicon.json"
+  },
+  "min_width": 800,
+  "geo_radius_km": 5,
+  "autocorrect": false,
+  "max_candidates": 5,
+  "reverse_image_search": false
+}

@@ -1,0 +1,1001 @@
+[
+  {
+    "category": "apple",
+    "description": "\"Manage Apple Notes via memo CLI: create, search, edit.\"",
+    "name": "apple-notes",
+    "original_path_key": "apple/apple-notes",
+    "path": "skills/apple/apple-notes/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "apple",
+    "description": "\"Apple Reminders via remindctl: add, list, complete.\"",
+    "name": "apple-reminders",
+    "original_path_key": "apple/apple-reminders",
+    "path": "skills/apple/apple-reminders/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "apple",
+    "description": "\"Track Apple devices/AirTags via FindMy.app on macOS.\"",
+    "name": "findmy",
+    "original_path_key": "apple/findmy",
+    "path": "skills/apple/findmy/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "apple",
+    "description": "Send and receive iMessages/SMS via the imsg CLI on macOS.",
+    "name": "imessage",
+    "original_path_key": "apple/imessage",
+    "path": "skills/apple/imessage/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "autonomous-ai-agents",
+    "description": "\"Delegate coding to Claude Code CLI (features, PRs).\"",
+    "name": "claude-code",
+    "original_path_key": "autonomous-ai-agents/claude-code",
+    "path": "skills/autonomous-ai-agents/claude-code/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "autonomous-ai-agents",
+    "description": "\"Delegate coding to OpenAI Codex CLI (features, PRs).\"",
+    "name": "codex",
+    "original_path_key": "autonomous-ai-agents/codex",
+    "path": "skills/autonomous-ai-agents/codex/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "autonomous-ai-agents",
+    "description": "\"Drive the desktop background-first; escalate on signal.\"",
+    "name": "computer-use",
+    "original_path_key": "autonomous-ai-agents/computer-use",
+    "path": "skills/autonomous-ai-agents/computer-use/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "autonomous-ai-agents",
+    "description": "\"Delegate coding to GitHub Copilot CLI.\"",
+    "name": "copilot",
+    "original_path_key": "autonomous-ai-agents/copilot",
+    "path": "skills/autonomous-ai-agents/copilot/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "autonomous-ai-agents",
+    "description": "\"Use, configure, theme, extend, and orchestrate Hermes Agent.\"",
+    "name": "hermes-agent",
+    "original_path_key": "autonomous-ai-agents/hermes-agent",
+    "path": "skills/autonomous-ai-agents/hermes-agent/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "autonomous-ai-agents",
+    "description": "\"Use CLI agents in Hermes. Mounts, scans, and PTY limits.\"",
+    "name": "hermes-cli-agents",
+    "original_path_key": "autonomous-ai-agents/hermes-cli-agents",
+    "path": "skills/autonomous-ai-agents/hermes-cli-agents/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "autonomous-ai-agents",
+    "description": "\"Cron agents that maintain state, learn, provoke on Discord.\"",
+    "name": "intelligent-engagement-agent",
+    "original_path_key": "autonomous-ai-agents/intelligent-engagement-agent",
+    "path": "skills/autonomous-ai-agents/intelligent-engagement-agent/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "autonomous-ai-agents",
+    "description": "\"Delegate coding to OpenCode CLI (features, PR review).\"",
+    "name": "opencode",
+    "original_path_key": "autonomous-ai-agents/opencode",
+    "path": "skills/autonomous-ai-agents/opencode/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "autonomous-ai-agents",
+    "description": "\"Intelligent YouTube Watch Later engagement agent with learning loop\"",
+    "name": "youtube-engagement",
+    "original_path_key": "autonomous-ai-agents/youtube-engagement",
+    "path": "skills/autonomous-ai-agents/youtube-engagement/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "btech-os-loop",
+    "description": "\"Inject telemetry alerts at top of responses.\"",
+    "name": "btech-os-loop",
+    "original_path_key": "btech-os-loop",
+    "path": "skills/btech-os-loop/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "cdp-browser-control",
+    "description": "\"Control a visible Chromium browser via CDP.\"",
+    "name": "cdp-browser-control",
+    "original_path_key": "cdp-browser-control",
+    "path": "skills/cdp-browser-control/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "company-guide-researcher",
+    "description": "\"Build a targeted campus interview-prep guide for any company (e.g. prep guide for Juspay, interview guide for TCS, help me prepare for the HSBC campus drive). Synthesizes interview-experience reports, company research, DSA patterns, and HR strategy into a single indexed guide with a confidence-scored deep insights section (what actually gets candidates selected/rejected, not just what's in the syllabus), a rapid revision cheat sheet, and an interview-day playbook. Use whenever a user references a fragmented set of prep PDFs/pages they want consolidated, or names a specific company + a campus/interview context. Always checks the local assessment OA database (~/assessment_oa_db/db/questions.db) FIRST for any company that has real captured OA questions there — those become the primary DSA/CS/SQL question bank, cited as Source: OA database (shared campus Drive screenshots, OCR-extracted). Contains 470+ questions across 22+ companies extracted from shared campus Drive screenshots.\"",
+    "name": "company-guide-researcher",
+    "original_path_key": "company-guide-researcher",
+    "path": "skills/company-guide-researcher/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "creative",
+    "description": "\"Dark-themed SVG architecture/cloud/infra diagrams as HTML.\"",
+    "name": "architecture-diagram",
+    "original_path_key": "creative/architecture-diagram",
+    "path": "skills/creative/architecture-diagram/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "creative",
+    "description": "\"ASCII video: convert video/audio to colored ASCII MP4/GIF.\"",
+    "name": "ascii-video",
+    "original_path_key": "creative/ascii-video",
+    "path": "skills/creative/ascii-video/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "creative",
+    "description": "\"Infographics: 21 layouts x 21 styles (信息图, 可视化).\"",
+    "name": "baoyu-infographic",
+    "original_path_key": "creative/baoyu-infographic",
+    "path": "skills/creative/baoyu-infographic/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "creative",
+    "description": "Design one-off HTML artifacts (landing, deck, prototype).",
+    "name": "claude-design",
+    "original_path_key": "creative/claude-design",
+    "path": "skills/creative/claude-design/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "creative",
+    "description": "Author/validate/export Google's DESIGN.md token spec files.",
+    "name": "design-md",
+    "original_path_key": "creative/design-md",
+    "path": "skills/creative/design-md/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "creative",
+    "description": "Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files. Use when the user wants to build a presentation, convert a PPT/PPTX to web, or create slides for a talk/pitch. Helps non-designers discover their aesthetic through visual exploration rather than abstract choices.",
+    "name": "frontend-slides",
+    "original_path_key": "creative/frontend-slides",
+    "path": "skills/creative/frontend-slides/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "creative",
+    "description": "\"Humanize text: strip AI-isms and add real voice.\"",
+    "name": "humanizer",
+    "original_path_key": "creative/humanizer",
+    "path": "skills/creative/humanizer/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "creative",
+    "description": "\"Manim CE animations: 3Blue1Brown math/algo videos.\"",
+    "name": "manim-video",
+    "original_path_key": "creative/manim-video",
+    "path": "skills/creative/manim-video/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "creative",
+    "description": "\"p5.js sketches: gen art, shaders, interactive, 3D.\"",
+    "name": "p5js",
+    "original_path_key": "creative/p5js",
+    "path": "skills/creative/p5js/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "creative",
+    "description": "54 real design systems (Stripe, Linear, Vercel) as HTML/CSS.",
+    "name": "popular-web-designs",
+    "original_path_key": "creative/popular-web-designs",
+    "path": "skills/creative/popular-web-designs/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "creative",
+    "description": "\"Songwriting craft and Suno AI music prompts.\"",
+    "name": "songwriting-and-ai-music",
+    "original_path_key": "creative/songwriting-and-ai-music",
+    "path": "skills/creative/songwriting-and-ai-music/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "cron-job-management",
+    "description": "\"Debug Hermes cron jobs: status, logs, testing.\"",
+    "name": "cron-job-management",
+    "original_path_key": "cron-job-management",
+    "path": "skills/cron-job-management/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "cron-scheduler",
+    "description": "\"Schedule, run, and manage durable cron jobs in Hermes.\"",
+    "name": "cron-scheduler",
+    "original_path_key": "cron-scheduler",
+    "path": "skills/cron-scheduler/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "daily-task-management",
+    "description": "\"Manage daily plans, logs, drift, and adaptive nudges.\"",
+    "name": "daily-task-management",
+    "original_path_key": "daily-task-management",
+    "path": "skills/daily-task-management/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "devops",
+    "description": "\"Use when signing in with an emailed code on screen.\"",
+    "name": "desktop-otp-login",
+    "original_path_key": "devops/desktop-otp-login",
+    "path": "skills/devops/desktop-otp-login/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "devops",
+    "description": "\"Use when a system freeze/OOM occurs on a low-VRAM GPU.\"",
+    "name": "oom-gpu-memory-guard",
+    "original_path_key": "devops/oom-gpu-memory-guard",
+    "path": "skills/devops/oom-gpu-memory-guard/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "devops",
+    "description": "Review Kanban handoffs and route verified outcomes.",
+    "name": "sdlc-review",
+    "original_path_key": "devops/sdlc-review",
+    "path": "skills/devops/sdlc-review/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "devops",
+    "description": "\"Use when the user asks about system health, what's broken/failing on the laptop, crash-looping services, silent errors, disk space, or 'last night's audit'. Reads the nightly sysaudit report.\"",
+    "name": "sysaudit",
+    "original_path_key": "devops/sysaudit",
+    "path": "skills/devops/sysaudit/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "discord-api-posting",
+    "description": "\"Send Discord messages via API when Hermes tools lack send.\"",
+    "name": "discord-api-posting",
+    "original_path_key": "discord-api-posting",
+    "path": "skills/discord-api-posting/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "discord-quiz-integration",
+    "description": "\"Add Discord poll+reveal to daily quiz cron scripts.\"",
+    "name": "discord-quiz-integration",
+    "original_path_key": "discord-quiz-integration",
+    "path": "skills/discord-quiz-integration/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "email",
+    "description": "\"Triage an inbox: prioritize threads, draft replies safely.\"",
+    "name": "email-inbox-triage",
+    "original_path_key": "email/email-inbox-triage",
+    "path": "skills/email/email-inbox-triage/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "email",
+    "description": "\"Himalaya CLI: IMAP/SMTP email from terminal.\"",
+    "name": "himalaya",
+    "original_path_key": "email/himalaya",
+    "path": "skills/email/himalaya/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "hermes-skills-publishing",
+    "description": "Publish Hermes skills to GitHub with PII sanitization.",
+    "name": "hermes-skills-publishing",
+    "original_path_key": "hermes-skills-publishing",
+    "path": "skills/hermes-skills-publishing/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "image-text-transcription",
+    "description": "\"Read text from images\"",
+    "name": "image-text-transcription",
+    "original_path_key": "image-text-transcription",
+    "path": "skills/image-text-transcription/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "indian-fashion-buyer",
+    "description": "\"Indian fashion and clothing buying assistant with trusted Indian platforms only — no aggregator or unverified sites.\"",
+    "name": "indian-fashion-buyer",
+    "original_path_key": "indian-fashion-buyer",
+    "path": "skills/indian-fashion-buyer/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "interview-prep",
+    "description": "Interview prep from resume.",
+    "name": "interview-prep",
+    "original_path_key": "interview-prep",
+    "path": "skills/interview-prep/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "latex-resume-compilation",
+    "description": "Compile LaTeX resumes under tectonic/XeTeX.",
+    "name": "latex-resume-compilation",
+    "original_path_key": "latex-resume-compilation",
+    "path": "skills/latex-resume-compilation/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "latex-tectonic",
+    "description": "Compile LaTeX with tectonic/XeTeX. Beamer template matching.",
+    "name": "latex-tectonic",
+    "original_path_key": "latex-tectonic",
+    "path": "skills/latex-tectonic/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "life-coach",
+    "description": "\"Guide user-led coaching for personal goals and decisions.\"",
+    "name": "life-coach",
+    "original_path_key": "life-coach",
+    "path": "skills/life-coach/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "map-explainer",
+    "description": "Make a vertical (9:16) animated map explainer for Reels, Shorts, TikTok or X, every frame drawn by code. A satellite world map fills the frame, the camera flies between places, and glowing zones, wind streaks, arrows, highlighted countries, emoji props, big glowing titles, counting numbers and 2-3 word captions land on the narration. Use when the user wants a \"map explainer\", a geography, climate, weather, history, trade or geopolitics short told on a map, a \"satellite map animation\", or a video \"like those map shorts\". Needs a shell with Node, Playwright and ffmpeg.",
+    "name": "map-explainer",
+    "original_path_key": "map-explainer",
+    "path": "skills/map-explainer/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "media",
+    "description": "\"Search/download GIFs from Tenor via curl + jq.\"",
+    "name": "gif-search",
+    "original_path_key": "media/gif-search",
+    "path": "skills/media/gif-search/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "media",
+    "description": "\"Audio spectrograms/features (mel, chroma, MFCC) via CLI.\"",
+    "name": "songsee",
+    "original_path_key": "media/songsee",
+    "path": "skills/media/songsee/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "media",
+    "description": "\"YouTube transcripts to summaries, threads, blogs.\"",
+    "name": "youtube-content",
+    "original_path_key": "media/youtube-content",
+    "path": "skills/media/youtube-content/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "niri-computer-use",
+    "description": "Use when controlling a Niri Wayland compositor session via terminal + vision. Combines Niri IPC, grim + vision_analyze (Gemini for text), and Hermes computer_use (cua-driver) into a tiered workflow.",
+    "name": "niri-computer-use",
+    "original_path_key": "niri-computer-use",
+    "path": "skills/niri-computer-use/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "note-taking",
+    "description": "Read, search, create, and edit notes in the Obsidian vault.",
+    "name": "obsidian",
+    "original_path_key": "note-taking/obsidian",
+    "path": "skills/note-taking/obsidian/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "omniroute-web-backend",
+    "description": "\"Route Hermes web search/extract via local OmniRoute gateway.\"",
+    "name": "omniroute-web-backend",
+    "original_path_key": "omniroute-web-backend",
+    "path": "skills/omniroute-web-backend/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "personal-life-coach",
+    "description": "\"Personal AI life coach & tracking system for USER_NAME — integrates Notion NEXT-X-Years goals, daily routine, deadline tracker, and adaptive nudges.\"",
+    "name": "personal-life-coach",
+    "original_path_key": "personal-life-coach",
+    "path": "skills/personal-life-coach/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "Airtable REST API via curl. Records CRUD, filters, upserts.",
+    "name": "airtable",
+    "original_path_key": "productivity/airtable",
+    "path": "skills/productivity/airtable/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "Box manages cloud files, sharing, search, and metadata.",
+    "name": "box",
+    "original_path_key": "productivity/box",
+    "path": "skills/productivity/box/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "Build click-and-do career pivot roadmap for India.",
+    "name": "career-pivot-roadmap",
+    "original_path_key": "productivity/career-pivot-roadmap",
+    "path": "skills/productivity/career-pivot-roadmap/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "Extract design resources from social media into Obsidian.",
+    "name": "design-resource-curation",
+    "original_path_key": "productivity/design-resource-curation",
+    "path": "skills/productivity/design-resource-curation/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "Test discount codes on Shopify/WooCommerce, research codes.",
+    "name": "discount-code-tester",
+    "original_path_key": "productivity/discount-code-tester",
+    "path": "skills/productivity/discount-code-tester/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "\"Extract cited obligations, deadlines, tasks from documents.\"",
+    "name": "document-to-action-items",
+    "original_path_key": "productivity/document-to-action-items",
+    "path": "skills/productivity/document-to-action-items/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "Create, read, edit, template, and review Word .docx files.",
+    "name": "docx",
+    "original_path_key": "productivity/docx",
+    "path": "skills/productivity/docx/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "Analyze credit card PDFs into spending reports with charts.",
+    "name": "financial-statement-analysis",
+    "original_path_key": "productivity/financial-statement-analysis",
+    "path": "skills/productivity/financial-statement-analysis/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "\"Gmail, Calendar, Drive, Docs, Sheets via gws CLI or Python.\"",
+    "name": "google-workspace",
+    "original_path_key": "productivity/google-workspace",
+    "path": "skills/productivity/google-workspace/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "\"Generate pixel-perfect travel itinerary PDFs matching Trek Shrek design system, with genuine location research and image fetching.\"",
+    "name": "itinerary-pdf-generator",
+    "original_path_key": "productivity/itinerary-pdf-generator",
+    "path": "skills/productivity/itinerary-pdf-generator/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "\"Use when automating Zerodha Kite accounts via kite CLI.\"",
+    "name": "kite-cli-automation",
+    "original_path_key": "productivity/kite-cli-automation",
+    "path": "skills/productivity/kite-cli-automation/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "\"Geocode, POIs, routes, timezones via OpenStreetMap/OSRM.\"",
+    "name": "maps",
+    "original_path_key": "productivity/maps",
+    "path": "skills/productivity/maps/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "\"Turn meeting notes into cited decisions, owners, tickets.\"",
+    "name": "meeting-action-items",
+    "original_path_key": "productivity/meeting-action-items",
+    "path": "skills/productivity/meeting-action-items/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "Create, read, and edit Word, PowerPoint, and Excel files.",
+    "name": "microsoft-office",
+    "original_path_key": "productivity/microsoft-office",
+    "path": "skills/productivity/microsoft-office/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "\"Notion API + ntn CLI: pages, databases, markdown, Workers.\"",
+    "name": "notion",
+    "original_path_key": "productivity/notion",
+    "path": "skills/productivity/notion/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "\"PDF files: create, read, merge, fill, OCR, edit text.\"",
+    "name": "pdf",
+    "original_path_key": "productivity/pdf",
+    "path": "skills/productivity/pdf/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "Sync travel places from Notion to Obsidian wishlist.",
+    "name": "places-wishlist-management",
+    "original_path_key": "productivity/places-wishlist-management",
+    "path": "skills/productivity/places-wishlist-management/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "Create, read, edit .pptx decks with python-pptx.",
+    "name": "powerpoint",
+    "original_path_key": "productivity/powerpoint",
+    "path": "skills/productivity/powerpoint/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "\"Watch product, flight, or listing prices; alert on target.\"",
+    "name": "product-price-monitor",
+    "original_path_key": "productivity/product-price-monitor",
+    "path": "skills/productivity/product-price-monitor/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "Teams meeting summaries, job replay, Graph subscriptions.",
+    "name": "teams-meeting-pipeline",
+    "original_path_key": "productivity/teams-meeting-pipeline",
+    "path": "skills/productivity/teams-meeting-pipeline/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "\"Weekly reset: commitments, stalled work, next-week plan.\"",
+    "name": "weekly-review-planning",
+    "original_path_key": "productivity/weekly-review-planning",
+    "path": "skills/productivity/weekly-review-planning/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "Create, read, edit Excel .xlsx workbooks and CSVs.",
+    "name": "xlsx",
+    "original_path_key": "productivity/xlsx",
+    "path": "skills/productivity/xlsx/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "research",
+    "description": "Map papers to project mechanisms for defense guides.",
+    "name": "academic-defense-guide-generation",
+    "original_path_key": "research/academic-defense-guide-generation",
+    "path": "skills/research/academic-defense-guide-generation/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "research",
+    "description": "\"Search arXiv papers by keyword, author, category, or ID.\"",
+    "name": "arxiv",
+    "original_path_key": "research/arxiv",
+    "path": "skills/research/arxiv/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "research",
+    "description": "\"Watch named companies for material news; cited digests.\"",
+    "name": "competitor-news-monitor",
+    "original_path_key": "research/competitor-news-monitor",
+    "path": "skills/research/competitor-news-monitor/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "research",
+    "description": "\"Use when running the daily AI research digest cron.\"",
+    "name": "daily-research-brief",
+    "original_path_key": "research/daily-research-brief",
+    "path": "skills/research/daily-research-brief/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "research",
+    "description": "\"Ground answers and documents in cited, verifiable sources.\"",
+    "name": "grounded-citations",
+    "original_path_key": "research/grounded-citations",
+    "path": "skills/research/grounded-citations/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "research",
+    "description": "\"Karpathy's LLM Wiki: build/query interlinked markdown KB.\"",
+    "name": "llm-wiki",
+    "original_path_key": "research/llm-wiki",
+    "path": "skills/research/llm-wiki/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "research",
+    "description": "\"Multi-source research: fan out, verify 3+, synthesize.\"",
+    "name": "multi-source-research",
+    "original_path_key": "research/multi-source-research",
+    "path": "skills/research/multi-source-research/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "research",
+    "description": "Extract portfolios from social posts and find GitHub source.",
+    "name": "portfolio-discovery-source-extraction",
+    "original_path_key": "research/portfolio-discovery-source-extraction",
+    "path": "skills/research/portfolio-discovery-source-extraction/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "research",
+    "description": "Extract tweets/replies from X/Twitter via anonviewer.net.",
+    "name": "twitter-x-content-extraction",
+    "original_path_key": "research/twitter-x-content-extraction",
+    "path": "skills/research/twitter-x-content-extraction/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "self-improving-briefing",
+    "description": "\"Self-improving research briefing agent that learns your signal-vs-noise preferences from labeled data and recursively improves via an optimizer agent.\"",
+    "name": "self-improving-briefing",
+    "original_path_key": "self-improving-briefing",
+    "path": "skills/self-improving-briefing/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "social-media",
+    "description": "\"X/Twitter via xurl CLI: raw post search, posting, DM, media.\"",
+    "name": "xurl",
+    "original_path_key": "social-media/xurl",
+    "path": "skills/social-media/xurl/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "software-development",
+    "description": "\"Inspect codebases w/ pygount: LOC, languages, ratios.\"",
+    "name": "codebase-inspection",
+    "original_path_key": "software-development/codebase-inspection",
+    "path": "skills/software-development/codebase-inspection/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "software-development",
+    "description": "\"Exploratory QA of web apps: find bugs, evidence, reports.\"",
+    "name": "dogfood",
+    "original_path_key": "software-development/dogfood",
+    "path": "skills/software-development/dogfood/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "software-development",
+    "description": "\"GitHub via gh CLI: PRs, issues, reviews, repos, auth.\"",
+    "name": "github",
+    "original_path_key": "software-development/github",
+    "path": "skills/software-development/github/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "software-development",
+    "description": "\"Author in-repo SKILL.md files: frontmatter and structure.\"",
+    "name": "hermes-agent-skill-authoring",
+    "original_path_key": "software-development/hermes-agent-skill-authoring",
+    "path": "skills/software-development/hermes-agent-skill-authoring/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "software-development",
+    "description": "\"Read the live Hermes desktop DOM/CSS over CDP.\"",
+    "name": "inspecting-hermes-desktop-dom",
+    "original_path_key": "software-development/inspecting-hermes-desktop-dom",
+    "path": "skills/software-development/inspecting-hermes-desktop-dom/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "software-development",
+    "description": "\"Debug Node.js via --inspect + Chrome DevTools Protocol CLI.\"",
+    "name": "node-inspect-debugger",
+    "original_path_key": "software-development/node-inspect-debugger",
+    "path": "skills/software-development/node-inspect-debugger/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "software-development",
+    "description": "\"Debug Python: pdb REPL + debugpy remote (DAP).\"",
+    "name": "python-debugpy",
+    "original_path_key": "software-development/python-debugpy",
+    "path": "skills/software-development/python-debugpy/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "software-development",
+    "description": "\"Pre-commit review: security scan, quality gates, auto-fix.\"",
+    "name": "requesting-code-review",
+    "original_path_key": "software-development/requesting-code-review",
+    "path": "skills/software-development/requesting-code-review/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "software-development",
+    "description": "\"Parallel 4-agent cleanup of recent code changes.\"",
+    "name": "simplify-code",
+    "original_path_key": "software-development/simplify-code",
+    "path": "skills/software-development/simplify-code/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "software-development",
+    "description": "\"Throwaway experiments to validate an idea before build.\"",
+    "name": "spike",
+    "original_path_key": "software-development/spike",
+    "path": "skills/software-development/spike/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "software-development",
+    "description": "\"4-phase root cause debugging: understand bugs before fixing.\"",
+    "name": "systematic-debugging",
+    "original_path_key": "software-development/systematic-debugging",
+    "path": "skills/software-development/systematic-debugging/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "software-development",
+    "description": "\"TDD: enforce RED-GREEN-REFACTOR, tests before code.\"",
+    "name": "test-driven-development",
+    "original_path_key": "software-development/test-driven-development",
+    "path": "skills/software-development/test-driven-development/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "software-development",
+    "description": "Test skill.",
+    "name": "test-skill",
+    "original_path_key": "software-development/test-skill",
+    "path": "skills/software-development/test-skill/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "software-development",
+    "description": "Test skill 2.",
+    "name": "test-skill-2",
+    "original_path_key": "software-development/test-skill-2",
+    "path": "skills/software-development/test-skill-2/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "software-development",
+    "description": "Test skill 3.",
+    "name": "test-skill-3",
+    "original_path_key": "software-development/test-skill-3",
+    "path": "skills/software-development/test-skill-3/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "subject-primer-builder",
+    "description": "\"Build a targeted exam-prep primer for any university course.\"",
+    "name": "subject-primer-builder",
+    "original_path_key": "subject-primer-builder",
+    "path": "skills/subject-primer-builder/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "travel",
+    "description": "\"Google Places API: discovery engine for restaurants/attractions. Live ratings, open status, maps links.\"",
+    "name": "google_places",
+    "original_path_key": "travel/google_places",
+    "path": "skills/travel/google_places/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "travel",
+    "description": "\"Query real-time weather and conditions for any location using the Google Weather API.\"",
+    "name": "google_weather",
+    "original_path_key": "travel/google_weather",
+    "path": "skills/travel/google_weather/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "travel",
+    "description": "\"Evidence-based Indian trip planner: multi-dest itineraries, IRCTC/state-bus transit, google_places + google_weather verification, and commonly-ignored factors (camping bans, cash, altitude, road status).\"",
+    "name": "indian-trip-planner",
+    "original_path_key": "travel/indian-trip-planner",
+    "path": "skills/travel/indian-trip-planner/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "tv-home-theatre-india-buyer",
+    "description": "\"TV and home theatre buying guide for India markets.\"",
+    "name": "tv-home-theatre-india-buyer",
+    "original_path_key": "tv-home-theatre-india-buyer",
+    "path": "skills/tv-home-theatre-india-buyer/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "vox-reel-maker",
+    "description": "\"Create Vox-style animated reels with Claude using the @naometzger workflow: reference study → layered scenes → green-screen cutouts → nano banana images → audio-first editing → project manager pattern\"",
+    "name": "vox-reel-maker",
+    "original_path_key": "vox-reel-maker",
+    "path": "skills/vox-reel-maker/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "web-form-automation",
+    "description": "Web form automation pitfalls and best practices.",
+    "name": "web-form-automation",
+    "original_path_key": "web-form-automation",
+    "path": "skills/web-form-automation/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "web",
+    "description": "\"Use when a fetch fails: 403/429, paywall, WAF, bot wall.\"",
+    "name": "blocked-page-recovery",
+    "original_path_key": "web/blocked-page-recovery",
+    "path": "skills/web/blocked-page-recovery/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "youtube-watchlater-reminder",
+    "description": "\"Weekly YouTube Watch Later playlist digest to Discord.\"",
+    "name": "youtube-watchlater-reminder",
+    "original_path_key": "youtube-watchlater-reminder",
+    "path": "skills/youtube-watchlater-reminder/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "zack-style-explainer",
+    "description": "Make the viral Zack D Films style 3D story reel (\"If you dig a hole in your backyard, you can scuba dive\") for about $2.60 a minute. Claude writes a \"what happens if\" story in the format's exact beat structure, makes a cast sheet and 15-20 matching 3D cutaway stills (gpt-image-2), animates each one (Seedance 1.0 Pro Fast), records a calm narrator with word timings (ElevenLabs), and edits it all in code: fast motion-blur whips on every cut, slow camera moves, word-timed white captions, a soft music bed and whooshes made on your computer. 1080x1920 MP4 + cover, a cost quote before anything is spent and a receipt after. Use when asked for \"a Zack D Films video\", \"3D explainer reel\", \"what happens if video\", \"how weird stuff works video\", \"3D cutaway story\", \"make a 3D story like zack d films\", or \"/explainer3d-reel\".",
+    "name": "explainer3d-reel",
+    "original_path_key": "zack-style-explainer",
+    "path": "skills/zack-style-explainer/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  }
+]

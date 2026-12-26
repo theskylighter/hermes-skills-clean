@@ -1,0 +1,18 @@
+{
+  "waterfall": { "need": ["waterfall", "cascad", "falls"], "reject": [] },
+  "river": { "need": ["river", "stream", "rapids"], "reject": [] },
+  "lake": { "need": ["lake", "pond", "reservoir", "water body"], "reject": [] },
+  "peak": { "need": ["mountain", "peak", "summit", "ridge", "snow cap", "snowy"], "reject": [] },
+  "meadow": { "need": ["meadow", "field", "grassland", "pasture", "green grass"], "reject": [] },
+  "forest": { "need": ["forest", "woods", "trees", "dense", "canopy"], "reject": ["close-up", "temple", "monument", "building", "statue"] },
+  "temple": { "need": ["temple", "shrine", "mandir", "pagoda", "spire", "shikhara"], "reject": [] },
+  "church": { "need": ["church", "chapel", "cathedral", "cross", "steeple", "gothic"], "reject": [] },
+  "fort": { "need": ["fort", "castle", "citadel", "rampart", "wall", "gate", "ruins", "bastion"], "reject": [] },
+  "sanctuary": { "need": ["sanctuary", "wildlife", "reserve", "national park", "protected"], "reject": [] },
+  "viewpoint": { "need": ["viewpoint", "view point", "lookout", "overlook", "panorama", "valley below", "railing"], "reject": [] },
+  "memorial": { "need": ["memorial", "monument", "war memorial", "cenotaph", "inscribed", "names"], "reject": [] },
+  "village": { "need": ["village", "hamlet", "settlement", "houses", "traditional"], "reject": [] },
+  "market": { "need": ["market", "bazaar", "shop", "stall", "street"], "reject": [] },
+  "road": { "need": ["road", "highway", "mountain road", "winding", "pass"], "reject": [] },
+  "waterfall_temple": { "need": ["waterfall", "cascad"], "reject": ["temple", "shrine", "mandir"] }
+}

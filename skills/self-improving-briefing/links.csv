@@ -1,0 +1,11 @@
+link_id,url,title,source,date_saved,topic,content_snippet,label,decision
+1,https://example.com/paper1,"Local-first LLMs on 4GB VRAM: Moondream2 vs Gemma-2B","arXiv","2026-11-15","local-ai","Comparison of Moondream2 and Gemma-2B on GTX 1650...",signal,adopt
+2,https://example.com/blog1,"Why AI Will Replace All Programmers by 2027","Twitter/X","2026-11-16","ai-hype","Thread claiming massive job displacement...",noise,
+3,https://example.com/paper2,"LangGraph vs AutoGen vs CrewAI: Benchmark on Real Tasks","GitHub","2026-11-17","agent-frameworks","Practical comparison with code examples...",signal,wait
+4,https://example.com/article1,"Ruff 0.5 Released: 50% Faster Python Linting","Hacker News","2026-11-18","dev-tools","New release with incremental caching...",signal,adopt
+5,https://example.com/video1,"Obsidian PKM Setup for Researchers","YouTube","2026-11-19","pkm","Walkthrough of LaTeX + mermaid + git workflow...",signal,adopt
+6,https://example.com/blog2,"10x Engineer Habits You Must Copy","LinkedIn","2026-11-20","career-generic","Generic productivity advice...",noise,
+7,https://example.com/paper3,"QLoRA on Consumer GPUs: 4-bit Quantization","arXiv","2026-11-21","local-ai","Memory-efficient fine-tuning on 4GB VRAM...",signal,wait
+8,https://example.com/thread1,"HSBC Campus Drive 2026: OA Pattern Analysis","Reddit","2026-11-22","india-hiring","CoCubes OA breakdown with real questions...",signal,adopt
+9,https://example.com/article2,"Why You Should Learn Rust in 2027","Medium","2026-11-22","lang-hype","Opinion piece without project context...",noise,
+10,https://example.com/paper4,"Gemini 3.6 Flash: 1M Context on Mobile","arXiv","2026-11-22","cloud-ai","Cloud model, not local...",noise,

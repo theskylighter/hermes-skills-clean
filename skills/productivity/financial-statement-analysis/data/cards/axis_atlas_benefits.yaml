@@ -1,0 +1,12 @@
+- category: Travel
+  reward_rate: 5.0
+  reward_type: points
+  conditions:
+    min_spend: 0
+    max_cap_monthly: 10000
+- category: Dining
+  reward_rate: 4.0
+  reward_type: points
+  conditions:
+    min_spend: 0
+    max_cap_monthly: 5000

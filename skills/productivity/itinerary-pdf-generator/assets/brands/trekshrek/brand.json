@@ -1,0 +1,36 @@
+{
+  "name": "TREK SHREK",
+  "email": "info@trekshrek.in",
+  "phone": "+91 PHONE_PLACEHOLDER",
+  "website": "www.trekshrek.in",
+  "logo": "logo.png",
+  "payment": {"lines": ["Name --- Trek Shrek", "A/C No. --- ACCOUNT_NUMBER_PLACEHOLDER", "IFSC Code --- IFSC_PLACEHOLDER"], "upi_number": "PHONE_PLACEHOLDER", "apps_image": "payment_apps.png", "qr_image": "payment_qr.png"},
+  "points_to_note": [
+    "Guidelines issued by the State-Government is to be followed. Social distancing to be maintained. Frequent hand sanitization and use of mask recommended.",
+    "Rates may fluctuate with any change in services/hotels. The difference in the cost shall be borne by the client in case of any amendment in the package due to an increase in the number of guests, hotel change, etc., before the beginning of the trip.",
+    "The hotels are subject to their availability. In case they are not available, the travellers will be accommodated in a property of similar standard.",
+    "In most hotels Extra Person Sharing the Room, Child with Extra Bed, will be provided MATTRESS / ROLL OVERS as per availability and not a Bed.",
+    "Trek Shrek reserves the right to rearrange the itinerary due to any kind of disturbance that occurred (i.e weather condition, political condition or any others) without changing the total number of days and without compromising any service.",
+    "Trek Shrek shall not be responsible for any change in the itinerary due to strikes, landslides, flight cancellations, weather conditions, government enforcements, or any unforeseen circumstances which are beyond our control. The additional cost incurred will be in addition to the cost and directly payable.",
+    "The vehicle used for transfers is not at disposal and will be available as per the itinerary"
+  ],
+  "terms": [
+    "The advance amount is non-refundable under any circumstances.",
+    "Full Payment of the trip cost must be made While boarding. Pending Payments may eventually lead to the cancellation of your booking.",
+    "Respect All Co-passengers/Trip captain/Driver - Any misbehaving with them will lead to the termination of your trip without any refund.",
+    "No refunds shall be made towards any inclusion(s) not availed by the Customer.",
+    "Travelers must take care of their luggage & belongings.",
+    "The management shall not be accountable for missing items along the tour.",
+    "In case of any breakdown or in delay due to the breakdown of the transport on the way, you would have to wait until the transport gets repaired.",
+    "We are not responsible for any delays or alterations in the program due to traffic, road construction, or bad weather.",
+    "Seating in the traveller will be totally our call, failing to comply with our request will result in the cancellation of the trip of that person without any refund.",
+    "If, due to any unforeseen circumstances, such as Road blockage or Landslide, the trip gets extended for a day or two days, we will not be responsible for the trip extension cost which includes Transportation, Stay, Food, and other cost if any.",
+    "Drinking & Smoking are strictly prohibited during journey due to the health & safety of fellow passengers.",
+    "No act of misconduct or indiscipline shall be tolerated on the tours. We are a cordial travel community and we aspire to bring to you a hassle-free and memorable experience.",
+    "We are not responsible for any delays or alterations in the program or indirectly incurred expenses in cases such as natural hazards, accidents, breakdown of machinery, weather conditions, landslides, political closure, or any untoward incidents.",
+    "We do not provide any insurance policy to cover the expenditure on sickness or accidents or losses incurred due to theft or other reasons.",
+    "Numerous factors such as weather and road conditions the physical ability of participants etc. may bring alteration in the itinerary. We reserve the right to make necessary changes in the schedule in the interest of safety, comfort, and general well-being!",
+    "If any member of a group cancels and does not confirm their absence before 48 hours of the boarding time, then other members of that group have to take responsibility for his full pending payment at boarding.",
+    "The air conditioner will be turned off in the hilly regions and also during the winter season (November-March)."
+  ]
+}

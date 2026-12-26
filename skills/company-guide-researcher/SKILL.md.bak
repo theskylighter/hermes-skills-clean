@@ -1,0 +1,137 @@
+# Company Campus Guide Researcher
+
+> **Use when:** Building a campus-recruitment preparation guide for any company (HSBC, TCS, Infosys, etc.).
+> 
+> **Behavior:** Creates a comprehensive, source-verified interview prep guide by researching the company's actual hiring process, recent candidate reports, technical question patterns, and compensation data. Outputs a structured Markdown document in the user's Obsidian vault.
+
+## Overview
+
+This skill encodes the methodology for building a one-stop interview preparation guide for any campus recruitment drive. It was originally developed by analyzing HSBC SDE hiring patterns across 2019–2026 and generalizes to any company.
+
+## Research Phases
+
+### Phase 1: Pipeline Discovery (15 min)
+- Confirm the **exact hiring pipeline** (OA platform, rounds, mode — online vs. campus vs. virtual)
+- Sources: Company careers page, GFG interview experiences, LeakCode, TheJobOverflow
+- Output: "Round X = [platform] testing [content], [duration], [pass criteria]"
+
+### Phase 2: Content Analysis (60 min)
+- For **OA rounds**: extract question topics + coding patterns from candidate reports
+- For **technical interviews**: compile DSA question list, CS fundamentals checklist, system design trends
+- For **HR/behavioural**: collect common questions + proven answer frameworks
+- Sources: ≥2 independent reports per claim; cross-check vendor names (Cappfinity, HireVue, etc.)
+
+### Phase 3: Company Context (30 min)
+- Recent news: digital transformation, tech investments, layoffs, partnerships
+- Values: official list + how they manifest in interview questions
+- Compensation: CTC ranges, take-home estimates, perks
+- Tech stack used by the team (extracted from interview reports)
+
+### Phase 4: Synthesis (15 min)
+- Structure as 12 sections (see Template below)
+- Add Quick Start index + Quick Reference cheatsheet
+- Verify all claims against ≥2 sources; flag campus-to-campus variation
+
+## Document Template
+
+```
+# <COMPANY> <ROLE> Campus Recruitment — One-Stop Preparation Guide
+
+> Target role: <role>
+> Last verified: <date>
+> CTC: <range> | Locations: <locations>
+
+## 🎯 Quick Start — Read This First
+[Index table of contents with time estimates + legend]
+
+## 0. At a Glance — The N Rounds
+[Pipeline table: Round | Platform | Duration | What | Pass marker]
+
+## 1. Eligibility Checklist
+[Requirements table: course, % cutoff, backlogs, gap years]
+
+## 2. Round 1A — MCQ/OA
+[Pattern variants, topic weights, cheat-sheet, prep pointers]
+
+## 3. Round 1B — Coding
+[Question table, edge-case checklist, strategy]
+
+## 4. Round 2 — Values/Behavioural
+[What it is, values list, how to answer, practice resources]
+
+## 5. Round 3 — Technical Interview
+[What they test, DSA question list, CS fundamentals, project prep framework]
+
+## 6. Round 4 — HR Interview
+[Common questions, answer frameworks, questions to ask them]
+
+## 7. Company Research
+[Must-know facts, values mapping, recent news]
+
+## 8. N-Week Action Plan
+[Weekly schedule if starting fresh]
+
+## 9. Resource Arsenal
+[Free + paid tools]
+
+## 10. Day-Before & Day-Of Tactics
+[Checklists per round, golden rules]
+
+## 11. FAQ / Edge Cases
+[Backlogs, gap years, Cloud testing, etc.]
+
+## 12. Quick Reference — 1-Week Sprint
+[Survival plan table]
+
+## 13. Final Notes
+[Mindset shifts, highest-ROI prep areas]
+
+## 14. Latest Research — What Changed for 2025–26
+[Any updates since original guide, with verification notes]
+
+## 15. SQL Interview Questions (if DB-heavy role)
+[Must-practice queries with solutions]
+
+## 16. Interview Tactics
+[High-status framing, strategic questioning, narrative control, rapport]
+```
+
+## Key Methodologies
+
+### Source Priority
+1. **Official docs** — company careers pages, hiring process guides
+2. **GitHub implementations** — OA problem solutions, interview question repos
+3. **Academic/reports** — candidate interviews, campus placement reports
+
+### Verification Standard
+Every claim requires ≥2 independent sources:
+- ✅ 2 GFG candidate reports
+- ✅ GFG + company website
+- ✅ GFG + prep guide (InterviewQuery, LeetCode)
+
+### Red Flags to Watch For
+- Platform changes (CoCubes → HackerRank → Cappfinity)
+- Pattern shifts (2 coding problems → 3) — note frequency
+- New interview topics (system design for campus SDE, cloud depth)
+- Values changes (HSBC changed from 4 to 3 values in 2026)
+
+## Scripts
+
+### `company_guide_builder.py`
+Template for the research script:
+```python
+# 1. Search GFG/interview sites for "[COMPANY] interview experience"
+# 2. Extract: rounds, questions, CTC, platform
+# 3. Search company careers page for official process
+# 4. Cross-reference with LeakCode/TheJobOverflow
+# 5. Output: Markdown file in Obsidian vault
+```
+
+### `daily_quiz_sender.py` (existing)
+Reads Q&A pairs from annotated markdown, sends 3 interactive polls + answers daily at 8 AM.
+
+## Files
+- `company_guide_builder.py` — research + synthesis automation
+- `daily_quiz_sender.py` — quiz delivery (polls + answers)
+- `interview_prep_qa_annotated.md` — Q&A dataset for the quiz
+- `<company>_sde_campus_guide.md` — the output guide

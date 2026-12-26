@@ -1,0 +1,32 @@
+{
+  "cover_style": "centered",
+  "bullet": ">",
+  "sections": [
+    "cover",
+    "brief",
+    "places",
+    "days",
+    "accommodation",
+    "pricing",
+    "inclusions_exclusions",
+    "info",
+    "points_to_note",
+    "payment",
+    "terms",
+    "contact"
+  ],
+  "inclusions": [
+    "Transportation as per itinerary",
+    "Accommodation in hotel / camps",
+    "Meals as listed in the itinerary",
+    "Trip Captain during the trip",
+    "Bonfire and light music night (weather permitting)"
+  ],
+  "exclusions": [
+    "Any meals not mentioned under inclusions.",
+    "Travel insurance and items of personal nature.",
+    "Entry fees, optional activities and room heaters.",
+    "Costs arising from weather, roadblocks, landslides or other circumstances beyond our control.",
+    "Anything not mentioned under inclusions."
+  ]
+}
