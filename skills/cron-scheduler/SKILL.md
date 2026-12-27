@@ -22,7 +22,7 @@ cronjob_manage(action='create', name='Morning Nudge',
   no_agent=True)
 ```
 
-The script must live in `~/.hermes/scripts/`. Use the **basename only** (e.g., `myscript.sh`), not a full path or inline code.
+The script must live directly in `~/.hermes/scripts/`. Use the **basename only** (e.g., `myscript.sh`), not a full path, inline code, absolute path, or `~`-relative path.
 
 ## Schedule Formats
 
@@ -39,8 +39,7 @@ When `no_agent=True`, the scheduler runs only the `script` and delivers stdout v
 Never pass `#!/bin/bash\necho 'message'` (or a multi-line bash snippet, or `#!/usr/bin/env python3 ...`) as the `script` parameter. The scheduler parses the newline/shebang as a **literal file path** and fails with `"Script not found: ~/.hermes/scripts/#!/bin/bash\n..."`. This bites hardest when the `script` field was **imported from another format** or hand-edited and accidentally retains a shebang prefix.
 
 **The script field MUST be either:**
-1. A bare basename resolving under `~/.hermes/scripts/` (e.g. `myscript.sh`) — the scheduler does NOT `chmod +x` for you, so mark it executable or a non-executable script silently fails; OR
-2. A **full interpreter command** (e.g. `/opt/venv/bin/python3 ~/scripts/myscript.py`) when you need a specific interpreter.
+1. A bare basename resolving under `~/.hermes/scripts/` (e.g. `myscript.sh`) — the scheduler does NOT `chmod +x` for you, so mark it executable or a non-executable script silently fails.
 
 **Diagnosis when a no_agent job silently fails:**
 - Check `~/.hermes/cron/jobs.json` `script` field directly for stray `#!/...` prefixes or leading newlines.
