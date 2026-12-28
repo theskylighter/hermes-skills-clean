@@ -221,6 +221,21 @@ curl -s -X PATCH "https://api.notion.com/v1/pages/{page_id}/markdown" \
   -H "Content-Type: application/json" \
   -d '{"markdown": "## Update\n\nShipped the prototype."}'
 ```
+**Limitation:** `PATCH /v1/pages/{id}/markdown` returns 400 (`body.type should be defined`) when the page contains tables, callouts, or other complex blocks. It works for plain text updates only.
+
+**Structural edits:** use `PATCH /v1/blocks/{page_id}/children` to append blocks (heading_2, bulleted_list_item, table, callout, etc.) and `DELETE /v1/blocks/{block_id}` to remove blocks. Creating pages via `POST /v1/pages` with a `markdown` body works fine even with tables and callouts — only the markdown PATCH endpoint is limited.
+
+```bash
+# Append structured blocks to an existing page
+curl -s -X PATCH "https://api.notion.com/v1/blocks/{page_id}/children" \
+  -H "Authorization: Bearer $NOTION_API_KEY" \
+  -H "Notion-Version: 2025-09-03" \
+  -H "Content-Type: application/json" \
+  -d '{"children": [
+    {"object": "block", "type": "heading_2", "heading_2": {"rich_text": [{"type": "text", "text": {"content": "Linked aspects"}}]}},
+    {"object": "block", "type": "bulleted_list_item", "bulleted_list_item": {"rich_text": [{"type": "text", "text": {"content": "Title", "link": {"url": "https://..."}}]}}]
+  }'"
+```
 
 ### Create page in a database (typed properties)
 ```bash

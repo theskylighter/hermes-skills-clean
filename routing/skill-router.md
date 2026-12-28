@@ -20,11 +20,13 @@ For an exhaustive machine-readable list, use `routing/skill-index.json`; for hum
 | `creative` | 11 |
 | `autonomous-ai-agents` | 9 |
 | `research` | 9 |
+| `devops` | 5 |
 | `apple` | 4 |
-| `devops` | 4 |
 | `media` | 3 |
 | `travel` | 3 |
 | `email` | 2 |
+| `social-media` | 2 |
+| `activity-pusher-agent` | 1 |
 | `btech-os-loop` | 1 |
 | `cdp-browser-control` | 1 |
 | `company-guide-researcher` | 1 |
@@ -46,9 +48,9 @@ For an exhaustive machine-readable list, use `routing/skill-index.json`; for hum
 | `omniroute-web-backend` | 1 |
 | `personal-life-coach` | 1 |
 | `self-improving-briefing` | 1 |
-| `social-media` | 1 |
 | `subject-primer-builder` | 1 |
 | `tv-home-theatre-india-buyer` | 1 |
+| `video-frame-text-extraction` | 1 |
 | `vox-reel-maker` | 1 |
 | `web-form-automation` | 1 |
 | `web` | 1 |

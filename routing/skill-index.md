@@ -3,10 +3,11 @@
 Generated from the local Hermes runtime by `scripts/sync_publishable_from_runtime.py`.
 Paths are repository-relative and safe to publish.
 
-Total active published skills: 111
+Total active published skills: 115
 
 | Route | Path | Description |
 |---|---|---|
+| `activity-pusher-agent` | `skills/activity-pusher-agent/SKILL.md` | "Weekly local activity discovery and nudge agent." |
 | `apple-notes` | `skills/apple/apple-notes/SKILL.md` | "Manage Apple Notes via memo CLI: create, search, edit." |
 | `apple-reminders` | `skills/apple/apple-reminders/SKILL.md` | "Apple Reminders via remindctl: add, list, complete." |
 | `findmy` | `skills/apple/findmy/SKILL.md` | "Track Apple devices/AirTags via FindMy.app on macOS." |
@@ -41,6 +42,7 @@ Total active published skills: 111
 | `oom-gpu-memory-guard` | `skills/devops/oom-gpu-memory-guard/SKILL.md` | "Use when a system freeze/OOM occurs on a low-VRAM GPU." |
 | `sdlc-review` | `skills/devops/sdlc-review/SKILL.md` | Review Kanban handoffs and route verified outcomes. |
 | `sysaudit` | `skills/devops/sysaudit/SKILL.md` | "Use when the user asks about system health, what's broken/failing on the laptop, crash-looping services, silent errors, disk space, or 'last night's audit'.... |
+| `weekly-activity-pusher` | `skills/devops/weekly-activity-pusher/SKILL.md` | "Maintain the weekly event-nudge cron agent." |
 | `discord-api-posting` | `skills/discord-api-posting/SKILL.md` | "Send Discord messages via API when Hermes tools lack send." |
 | `discord-quiz-integration` | `skills/discord-quiz-integration/SKILL.md` | "Add Discord poll+reveal to daily quiz cron scripts." |
 | `email-inbox-triage` | `skills/email/email-inbox-triage/SKILL.md` | "Triage an inbox: prioritize threads, draft replies safely." |
@@ -92,6 +94,7 @@ Total active published skills: 111
 | `portfolio-discovery-source-extraction` | `skills/research/portfolio-discovery-source-extraction/SKILL.md` | Extract portfolios from social posts and find GitHub source. |
 | `twitter-x-content-extraction` | `skills/research/twitter-x-content-extraction/SKILL.md` | Extract tweets/replies from X/Twitter via anonviewer.net. |
 | `self-improving-briefing` | `skills/self-improving-briefing/SKILL.md` | "Self-improving research briefing agent that learns your signal-vs-noise preferences from labeled data and recursively improves via an optimizer agent." |
+| `instagram-reel-extraction` | `skills/social-media/instagram-reel-extraction/SKILL.md` | Extract YouTube thumbnails from Instagram reels. |
 | `xurl` | `skills/social-media/xurl/SKILL.md` | "X/Twitter via xurl CLI: raw post search, posting, DM, media." |
 | `codebase-inspection` | `skills/software-development/codebase-inspection/SKILL.md` | "Inspect codebases w/ pygount: LOC, languages, ratios." |
 | `dogfood` | `skills/software-development/dogfood/SKILL.md` | "Exploratory QA of web apps: find bugs, evidence, reports." |
@@ -113,6 +116,7 @@ Total active published skills: 111
 | `google_weather` | `skills/travel/google_weather/SKILL.md` | "Query real-time weather and conditions for any location using the Google Weather API." |
 | `indian-trip-planner` | `skills/travel/indian-trip-planner/SKILL.md` | "Evidence-based Indian trip planner: multi-dest itineraries, IRCTC/state-bus transit, google_places + google_weather verification, and commonly-ignored facto... |
 | `tv-home-theatre-india-buyer` | `skills/tv-home-theatre-india-buyer/SKILL.md` | "TV and home theatre buying guide for India markets." |
+| `video-frame-text-extraction` | `skills/video-frame-text-extraction/SKILL.md` | "Use when user wants text read from video frames." |
 | `vox-reel-maker` | `skills/vox-reel-maker/SKILL.md` | "Create Vox-style animated reels with Claude using the @naometzger workflow: reference study → layered scenes → green-screen cutouts → nano banana images → a... |
 | `web-form-automation` | `skills/web-form-automation/SKILL.md` | Web form automation pitfalls and best practices. |
 | `blocked-page-recovery` | `skills/web/blocked-page-recovery/SKILL.md` | "Use when a fetch fails: 403/429, paywall, WAF, bot wall." |

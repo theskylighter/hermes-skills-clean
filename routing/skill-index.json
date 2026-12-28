@@ -1,5 +1,14 @@
 [
   {
+    "category": "activity-pusher-agent",
+    "description": "\"Weekly local activity discovery and nudge agent.\"",
+    "name": "activity-pusher-agent",
+    "original_path_key": "activity-pusher-agent",
+    "path": "skills/activity-pusher-agent/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
     "category": "apple",
     "description": "\"Manage Apple Notes via memo CLI: create, search, edit.\"",
     "name": "apple-notes",
@@ -302,6 +311,15 @@
     "name": "sysaudit",
     "original_path_key": "devops/sysaudit",
     "path": "skills/devops/sysaudit/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "devops",
+    "description": "\"Maintain the weekly event-nudge cron agent.\"",
+    "name": "weekly-activity-pusher",
+    "original_path_key": "devops/weekly-activity-pusher",
+    "path": "skills/devops/weekly-activity-pusher/SKILL.md",
     "security_review": true,
     "triggers": []
   },
@@ -766,6 +784,15 @@
   },
   {
     "category": "social-media",
+    "description": "Extract YouTube thumbnails from Instagram reels.",
+    "name": "instagram-reel-extraction",
+    "original_path_key": "social-media/instagram-reel-extraction",
+    "path": "skills/social-media/instagram-reel-extraction/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "social-media",
     "description": "\"X/Twitter via xurl CLI: raw post search, posting, DM, media.\"",
     "name": "xurl",
     "original_path_key": "social-media/xurl",
@@ -950,6 +977,15 @@
     "name": "tv-home-theatre-india-buyer",
     "original_path_key": "tv-home-theatre-india-buyer",
     "path": "skills/tv-home-theatre-india-buyer/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "video-frame-text-extraction",
+    "description": "\"Use when user wants text read from video frames.\"",
+    "name": "video-frame-text-extraction",
+    "original_path_key": "video-frame-text-extraction",
+    "path": "skills/video-frame-text-extraction/SKILL.md",
     "security_review": true,
     "triggers": []
   },
