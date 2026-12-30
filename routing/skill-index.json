@@ -280,6 +280,15 @@
   },
   {
     "category": "devops",
+    "description": "\"Install and configure desktop AI control agents on Linux\"",
+    "name": "desktop-agent-setup",
+    "original_path_key": "devops/desktop-agent-setup",
+    "path": "skills/devops/desktop-agent-setup/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "devops",
     "description": "\"Use when signing in with an emailed code on screen.\"",
     "name": "desktop-otp-login",
     "original_path_key": "devops/desktop-otp-login",
@@ -451,6 +460,15 @@
   },
   {
     "category": "media",
+    "description": "\"Analyze images via vision models, retry on limits.\"",
+    "name": "vision-image-analysis",
+    "original_path_key": "media/vision-image-analysis",
+    "path": "skills/media/vision-image-analysis/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "media",
     "description": "\"YouTube transcripts to summaries, threads, blogs.\"",
     "name": "youtube-content",
     "original_path_key": "media/youtube-content",
@@ -473,6 +491,15 @@
     "name": "obsidian",
     "original_path_key": "note-taking/obsidian",
     "path": "skills/note-taking/obsidian/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "notion-page-editing",
+    "description": "\"Edit existing Notion page content via the Notion API.\"",
+    "name": "notion-page-editing",
+    "original_path_key": "notion-page-editing",
+    "path": "skills/notion-page-editing/SKILL.md",
     "security_review": true,
     "triggers": []
   },
@@ -766,6 +793,15 @@
   },
   {
     "category": "research",
+    "description": "\"Read public Notion pages when extraction misses the body.\"",
+    "name": "reading-public-notion-pages",
+    "original_path_key": "research/reading-public-notion-pages",
+    "path": "skills/research/reading-public-notion-pages/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "research",
     "description": "Extract tweets/replies from X/Twitter via anonviewer.net.",
     "name": "twitter-x-content-extraction",
     "original_path_key": "research/twitter-x-content-extraction",
@@ -784,7 +820,7 @@
   },
   {
     "category": "social-media",
-    "description": "Extract YouTube thumbnails from Instagram reels.",
+    "description": "Extract Instagram reel content without an Instagram login.",
     "name": "instagram-reel-extraction",
     "original_path_key": "social-media/instagram-reel-extraction",
     "path": "skills/social-media/instagram-reel-extraction/SKILL.md",

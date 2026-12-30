@@ -3,7 +3,7 @@
 Generated from the local Hermes runtime by `scripts/sync_publishable_from_runtime.py`.
 Paths are repository-relative and safe to publish.
 
-Total active published skills: 115
+Total active published skills: 119
 
 | Route | Path | Description |
 |---|---|---|
@@ -38,6 +38,7 @@ Total active published skills: 115
 | `cron-job-management` | `skills/cron-job-management/SKILL.md` | "Debug Hermes cron jobs: status, logs, testing." |
 | `cron-scheduler` | `skills/cron-scheduler/SKILL.md` | "Schedule, run, and manage durable cron jobs in Hermes." |
 | `daily-task-management` | `skills/daily-task-management/SKILL.md` | "Manage daily plans, logs, drift, and adaptive nudges." |
+| `desktop-agent-setup` | `skills/devops/desktop-agent-setup/SKILL.md` | "Install and configure desktop AI control agents on Linux" |
 | `desktop-otp-login` | `skills/devops/desktop-otp-login/SKILL.md` | "Use when signing in with an emailed code on screen." |
 | `oom-gpu-memory-guard` | `skills/devops/oom-gpu-memory-guard/SKILL.md` | "Use when a system freeze/OOM occurs on a low-VRAM GPU." |
 | `sdlc-review` | `skills/devops/sdlc-review/SKILL.md` | Review Kanban handoffs and route verified outcomes. |
@@ -57,9 +58,11 @@ Total active published skills: 115
 | `map-explainer` | `skills/map-explainer/SKILL.md` | Make a vertical (9:16) animated map explainer for Reels, Shorts, TikTok or X, every frame drawn by code. A satellite world map fills the frame, the camera fl... |
 | `gif-search` | `skills/media/gif-search/SKILL.md` | "Search/download GIFs from Tenor via curl + jq." |
 | `songsee` | `skills/media/songsee/SKILL.md` | "Audio spectrograms/features (mel, chroma, MFCC) via CLI." |
+| `vision-image-analysis` | `skills/media/vision-image-analysis/SKILL.md` | "Analyze images via vision models, retry on limits." |
 | `youtube-content` | `skills/media/youtube-content/SKILL.md` | "YouTube transcripts to summaries, threads, blogs." |
 | `niri-computer-use` | `skills/niri-computer-use/SKILL.md` | Use when controlling a Niri Wayland compositor session via terminal + vision. Combines Niri IPC, grim + vision_analyze (Gemini for text), and Hermes computer... |
 | `obsidian` | `skills/note-taking/obsidian/SKILL.md` | Read, search, create, and edit notes in the Obsidian vault. |
+| `notion-page-editing` | `skills/notion-page-editing/SKILL.md` | "Edit existing Notion page content via the Notion API." |
 | `omniroute-web-backend` | `skills/omniroute-web-backend/SKILL.md` | "Route Hermes web search/extract via local OmniRoute gateway." |
 | `personal-life-coach` | `skills/personal-life-coach/SKILL.md` | "Personal AI life coach & tracking system for USER_NAME — integrates Notion NEXT-X-Years goals, daily routine, deadline tracker, and adaptive nudges." |
 | `airtable` | `skills/productivity/airtable/SKILL.md` | Airtable REST API via curl. Records CRUD, filters, upserts. |
@@ -92,9 +95,10 @@ Total active published skills: 115
 | `llm-wiki` | `skills/research/llm-wiki/SKILL.md` | "Karpathy's LLM Wiki: build/query interlinked markdown KB." |
 | `multi-source-research` | `skills/research/multi-source-research/SKILL.md` | "Multi-source research: fan out, verify 3+, synthesize." |
 | `portfolio-discovery-source-extraction` | `skills/research/portfolio-discovery-source-extraction/SKILL.md` | Extract portfolios from social posts and find GitHub source. |
+| `reading-public-notion-pages` | `skills/research/reading-public-notion-pages/SKILL.md` | "Read public Notion pages when extraction misses the body." |
 | `twitter-x-content-extraction` | `skills/research/twitter-x-content-extraction/SKILL.md` | Extract tweets/replies from X/Twitter via anonviewer.net. |
 | `self-improving-briefing` | `skills/self-improving-briefing/SKILL.md` | "Self-improving research briefing agent that learns your signal-vs-noise preferences from labeled data and recursively improves via an optimizer agent." |
-| `instagram-reel-extraction` | `skills/social-media/instagram-reel-extraction/SKILL.md` | Extract YouTube thumbnails from Instagram reels. |
+| `instagram-reel-extraction` | `skills/social-media/instagram-reel-extraction/SKILL.md` | Extract Instagram reel content without an Instagram login. |
 | `xurl` | `skills/social-media/xurl/SKILL.md` | "X/Twitter via xurl CLI: raw post search, posting, DM, media." |
 | `codebase-inspection` | `skills/software-development/codebase-inspection/SKILL.md` | "Inspect codebases w/ pygount: LOC, languages, ratios." |
 | `dogfood` | `skills/software-development/dogfood/SKILL.md` | "Exploratory QA of web apps: find bugs, evidence, reports." |

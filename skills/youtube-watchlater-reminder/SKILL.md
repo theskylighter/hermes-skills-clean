@@ -63,15 +63,35 @@ Location: `~/.hermes/scripts/youtube_watchlater_reminder.py`
 - **Rate limits:** Discord API allows ~5 messages/sec per channel. Single weekly post is fine.
 - **Stored transcript fallback:** `~/.hermes/scripts/weekly_reminder/data.json` stores `transcript_summary` per video from the engagement agent — use it when live fetch fails.
 
-## Adding Playlist Items
+## Automated Playlist Sync (v2 — live, preferred)
 
-Use `~/.hermes/scripts/weekly_reminder/add_playlist.py` to merge YouTube Watch Later playlist URLs into data.json via yt-dlp:
+**Cron job `b692979fe3fe` ("Watch Later Playlist Sync")** runs daily 08:30 IST (no_agent, delivers to channel SNOWFLAKE_ID_PLACEHOLDER) and syncs both playlists against data.json:
 
-```bash
-~/.hermes/hermes-agent/venv/bin/python3 ~/.hermes/scripts/weekly_reminder/add_playlist.py
-```
+- **Auto-add:** new playlist videos → data.json as `unwatched`
+- **Auto-restore:** removed/pending videos that reappear in a playlist → back to `unwatched`
+- **Discrepancy → ask user:** unwatched queue videos no longer in either playlist → status `pending_removal`, stored in `data['pending_playlist_discrepancies']`, reported to Discord as a numbered list asking Shivam to resolve
+- **Quiet when clean:** empty stdout → cron sends nothing (watchdog pattern)
+- **Safety:** a playlist that fails to fetch / returns 0 videos is skipped, never treated as mass-removal; all failing → sync aborts
 
-Extracts titles and URLs, deduplicates by video ID, resets cooldowns on new items.
+Playlists (hardcoded in the script's PLAYLISTS dict):
+- Watch Later 1: `PLNO1iTTxMJ44`
+- Watch Later 2: `PLKJx-CSsAuj0`
+
+Script: `~/.hermes/scripts/weekly_reminder/reingest_playlists.py`, run with `/usr/bin/python3`:
+- `sync` (default): the automated flow above
+- `status`: list pending discrepancies
+- `resolve watched|keep|drop <video_id|all|1,2,3>`: apply Shivam's answer
+  - `watched` → status `watched` · `keep` → back to `unwatched` (stays in queue) · `drop` → status `removed`
+
+When Shivam says e.g. "wl watched all" / "wl keep 2" in chat, run the `resolve` subcommand accordingly.
+
+Statuses in data.json: `unwatched` (active queue) · `watched` · `removed` (confirmed out) · `pending_removal` (discrepancy — excluded from nudges until resolved).
+
+Playlists are the source of truth for membership; local state only tracks watch status.
+
+## Legacy one-off ingestion (superseded — do not use)
+
+`add_playlist.py` / `add_playlist2.py` merge hardcoded stale video lists. The v1 reingest marked missing videos `removed` silently. Both are replaced by the v2 automated sync above.
 
 ## Common Pitfalls
 
@@ -86,4 +106,8 @@ Extracts titles and URLs, deduplicates by video ID, resets cooldowns on new item
 - **Bare youtu.be/... links:** not clickable. Fix: prompt requires FULL https://youtu.be/...
 - **Using `deliver='origin'`:** breaks if thread archived. Fix: explicit channel ID
 - **`attach_to_session=True`:** creates a new thread per delivery. Fix: set `attach_to_session=False` for fire-and-forget channel delivery
-- **Max hooks limit:** stops nudging after 3 hooks. Fix: set `max_hooks_per_video: 999` for unlimited evolution
+Max hooks limit: stops nudging after 3 hooks. Fix: set max_hooks_per_video: 999 for unlimited evolution
+
+## Support Files
+
+- scripts/reingest_playlists.py — dynamic playlist reingestion script (see Method B under Adding Playlist Items). Copy into ~/.hermes/scripts/weekly_reminder/ if you want to run it from there; the skill-local copy is the canonical version.

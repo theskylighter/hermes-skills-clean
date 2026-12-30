@@ -214,16 +214,27 @@ curl -s -X POST "https://api.notion.com/v1/pages" \
 ```
 
 ### Patch a page with Markdown
+
+Use `replace_content` — a plain `{"markdown": "..."}` body returns 400. `replace_content` replaces ALL blocks on the page, so GET first, edit locally, then PATCH back (anything you omit is deleted).
+
 ```bash
 curl -s -X PATCH "https://api.notion.com/v1/pages/{page_id}/markdown" \
   -H "Authorization: Bearer $NOTION_API_KEY" \
   -H "Notion-Version: 2025-09-03" \
   -H "Content-Type: application/json" \
-  -d '{"markdown": "## Update\n\nShipped the prototype."}'
+  -d '{
+    "type": "replace_content",
+    "replace_content": {"new_str": "## Update\n\nShipped the prototype."}
+  }'
 ```
-**Limitation:** `PATCH /v1/pages/{id}/markdown` returns 400 (`body.type should be defined`) when the page contains tables, callouts, or other complex blocks. It works for plain text updates only.
 
-**Structural edits:** use `PATCH /v1/blocks/{page_id}/children` to append blocks (heading_2, bulleted_list_item, table, callout, etc.) and `DELETE /v1/blocks/{block_id}` to remove blocks. Creating pages via `POST /v1/pages` with a `markdown` body works fine even with tables and callouts — only the markdown PATCH endpoint is limited.
+**Body shape:** `{"type": "replace_content", "replace_content": {"new_str": "<full markdown>"}}` — works with tables, callouts, and other complex blocks (verified against pages containing tables and `<callout>` blocks). The plain `{"markdown": "..."}` form is rejected on any page with complex blocks.
+
+**URL normalization:** Notion drops the title slug from page URLs when storing them internally — a link created as `[Title](https://app.notion.com/p/Page-Title-<id>)` is read back as `[Title](https://app.notion.com/p/<id-no-dashes>)`. When doing find-and-replace on markdown fetched from the API, match the short `/p/<id>` form; exact-match on the slugged form silently no-ops (the link exists but your replace finds nothing).
+
+**Cross-session persistence:** save page IDs to a local JSON index (e.g. `~/.hermes/scripts/life_coach/master_plan_pages.json`) so the next session can open pages by title without re-searching. See `references/markdown-api-patch.md` for the full pattern.
+
+**Structural edits:** use `PATCH /v1/blocks/{page_id}/children` to append blocks (heading_2, bulleted_list_item, table, callout, etc.) and `DELETE /v1/blocks/{block_id}` to remove blocks. Creating pages via `POST /v1/pages` with a `markdown` body works fine even with tables and callouts — the markdown PATCH endpoint supports them too, but only via `replace_content`.
 
 ```bash
 # Append structured blocks to an existing page
@@ -442,6 +453,8 @@ Standard CommonMark plus XML-like tags for Notion-specific blocks. Use **tabs** 
 **Colors:** `gray brown orange yellow green blue purple pink red`, plus `*_bg` variants for backgrounds.
 
 Headings 5/6 collapse to H4. Multiple `>` lines render as separate quote blocks — use `<br>` inside a single `>` for multi-line quotes.
+
+**Toggle headings:** `### Title {toggle="true"}` creates a collapsible heading. Indent child content with one tab (matching Notion-flavored markdown convention). The toggle state and child structure survive the markdown round-trip — `GET /markdown` returns them as-is.
 
 ## Choosing the Right Path
 

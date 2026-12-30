@@ -23,6 +23,11 @@ Controls a Niri Wayland session using a **tiered workflow**: Niri IPC for window
 
 **CRITICAL: Always verify window exists via `niri msg --json windows` before acting.** Window IDs change when windows close/open.
 
+**AT-SPI empty for some apps:** Electron/Zen Browser and similar apps do not expose AT-SPI accessibility roots. `mcp__computer_use_linux__get_app_state` returns an empty tree ("No AT-SPI application root matched"). For these apps:
+- Do not rely on `include_tree`, `get_tree_page`, or `element_index` actions.
+- Use `mcp__computer_use_linux__screenshot` + `vision_analyze` for observation.
+- Use `mcp__computer_use_linux__click` with coordinates for input.
+
 Use `terminal` with `NIRI_SOCKET` to get exact window state before any interaction.
 
 | Action | Command |
@@ -78,12 +83,26 @@ vision_analyze(image_url="/tmp/hermes_screen.png", question="Read all visible te
 
 **Use `computer_use` screenshot/inspect only if you need AT-SPI element metadata** (accessibility tree, button roles, text bounds).
 
+### Vision unavailable — fallback chain
+
+Vision providers can return 503 (content safety screening), rate limits, or timeouts. Do not retry the same call blindly. Fallback chain:
+
+1. **Retry once** after a brief pause — transient 503s often clear.
+2. **Codex CLI vision fallback** — save the screenshot, then `codex exec --skip-git-repo-check -- "Analyze the image at <path>..."` with a specific question. Codex uses OpenAI's vision model, independent of Hermes's vision provider.
+3. **Local Ollama vision** — if Ollama has a vision model loaded, query `http://localhost:11434/api/generate` directly with the base64-encoded image.
+4. **System-level action as last resort** — if per-app UI control isn't achievable without vision, fall back to system-level commands (e.g., `pactl set-sink-mute @DEFAULT_SINK@ 1` for audio) rather than per-tab/window manipulation.
+
+If all vision paths are unavailable and no system-level alternative exists, stop and ask the user — do not guess coordinates or UI state.
+
 ---
 
 ## TIER 3 — GUI Input (Primary: computer_use, Fallback: ydotool)
 
 ### Primary — Hermes `computer_use` tool
+
 Use the built-in `computer_use` tool for clicking, typing, scrolling, dragging. It handles coordinates, key names, and modifiers natively.
+
+**Click auto-focuses:** `mcp__computer_use_linux__click` raises and focuses the target window before clicking. No separate focus step is needed — pass `window_id` directly and click at the target coordinates.
 
 ```python
 # Click at coordinates

@@ -18,11 +18,11 @@ For an exhaustive machine-readable list, use `routing/skill-index.json`; for hum
 | `productivity` | 22 |
 | `software-development` | 15 |
 | `creative` | 11 |
+| `research` | 10 |
 | `autonomous-ai-agents` | 9 |
-| `research` | 9 |
-| `devops` | 5 |
+| `devops` | 6 |
 | `apple` | 4 |
-| `media` | 3 |
+| `media` | 4 |
 | `travel` | 3 |
 | `email` | 2 |
 | `social-media` | 2 |
@@ -45,6 +45,7 @@ For an exhaustive machine-readable list, use `routing/skill-index.json`; for hum
 | `map-explainer` | 1 |
 | `niri-computer-use` | 1 |
 | `note-taking` | 1 |
+| `notion-page-editing` | 1 |
 | `omniroute-web-backend` | 1 |
 | `personal-life-coach` | 1 |
 | `self-improving-briefing` | 1 |

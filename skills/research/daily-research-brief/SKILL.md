@@ -101,6 +101,14 @@ Order matters: `git pull --rebase` fails on unstaged changes, so commit first, t
 Use the same commit-message format the plugin uses (`vault backup: YYYY-MM-DD HH:MM:SS`) so history
 stays readable. The plugin has `pullBeforePush: true`, so the Windows side will pull cleanly on next open.
 
+## Index output format (pre-run script)
+
+GitHub repo names in `Daily_Research_Index.md` (and in the Discord summary the script emits) must render as clickable links, not plain text:
+
+`- **[fursonek/smooth](https://github.com/fursonek/smooth)** (12129★) — description`
+
+Never `**fursonek/smooth** (12129★) — description`. The script's Python `print(f'...')` line inside `python3 -c "..."` builds this; after any edit to that line, verify exactly one backslash before each double quote (`[\"full_name\"]`, not `\\\"full_name\\\"`) and run `bash -n ~/.hermes/scripts/daily_research_brief.sh` to confirm the script still parses.
+
 ## Brief format
 
 Follow the house style established by `Daily_Research_Brief_2026-10-17.md`:
@@ -147,6 +155,7 @@ The user's vault renders math via LaTeX only. **Never** put Unicode math symbols
 - **`web_search` result payloads can be enormous** (230KB+ for a query with big PDF descriptions).
   The full output is saved to a spillover file; read it with `read_file` rather than re-requesting.
 - **The script's "Top Story" is just the first HN item**, not the most important. Do not auto-feature it.
+- **Patching the GitHub repo line in `daily_research_brief.sh` over-escapes double quotes.** The line lives inside `python3 -c "..."`, so each double quote needs exactly one backslash before it. A fuzzy patch can leave three backslashes — the file still passes `bash -n` but Python fails at runtime. After editing that line, count backslashes before each quote and confirm with `bash -n`.
 - **A delivered brief can be silently empty.** After a network-bad morning the script still exits 0 and
 the cron posts "today's brief" with zero content — check section emptiness (step ⓪), and when the user
 asks for a missed brief, regenerate from live sources instead of reposting the skeleton. A regenerated

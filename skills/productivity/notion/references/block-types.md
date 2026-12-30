@@ -66,6 +66,22 @@ Use `PATCH /v1/blocks/{page_id}/children` with a `children` array. Each block fo
 {"type": "toggle", "toggle": {"rich_text": [{"text": {"content": "Click to expand"}}]}}
 ```
 
+### Toggle heading (markdown only)
+
+Notion-flavored markdown supports collapsible headings directly:
+
+```
+### Related Pages {toggle="true"}
+	- [Link text](https://app.notion.com/p/<id>) — description
+	- [Another link](https://app.notion.com/p/<id>) — description
+```
+
+Rules:
+- Write `### Title {toggle="true"}` as a level-3 heading with the `{toggle="true"}` attribute.
+- Indent all child content with one tab (not spaces).
+- The toggle state survives the markdown round-trip — `GET /v1/pages/{id}/markdown` returns it as-is.
+- This is markdown syntax only; the blocks API uses the `toggle` block type above.
+
 ### Divider
 
 ```json
