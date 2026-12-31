@@ -43,10 +43,18 @@ The Notion API key is configured in the environment. Source it before every API 
      -d '{"bulleted_list_item":{"rich_text":[{"type":"text","text":{"content":"...","link":{"url":"https://..."}}}]} }'
    ```
 
+   **Version fallback:** if `PATCH /pages/{id}/markdown` returns `invalid_request_url` with `Notion-Version: 2025-09-03`, retry with `Notion-Version: 2022-06-28`. Database writes (`/databases/{id}/query`, `/pages`) also require `2022-06-28` on this token.
+
 4. **Verify.** Re-read the block with `GET /blocks/{block_id}` and confirm the URL changed.
+
+5. **Extend a status property's options.** To add new options to a status (or select) property without replacing existing ones, `PATCH /databases/<DB_ID>` with `{"properties": {"<Prop Name>": {"status": {"options": [{"name": "<existing>"}, {"name": "<existing>"}, {"name": "<new>"}]}}}`. Omitting an existing option drops it.
+
+6. **Delete a row/page.** `DELETE /blocks/<PAGE_ID>` removes a Notion database row or page. It is irreversible.
 
 ## Pitfalls
 
 - Block creation via `POST /blocks/{id}/children` is not supported by this token (returns `invalid_request_url`). You cannot insert new bullets, checkboxes, or any new blocks through the API.
 - Block type conversion is not supported. PATCH cannot change a `bulleted_list_item` to a `to_do` (checkbox) or any other type — Notion returns `Block type mismatch`. Bullets cannot become checkboxes via API.
 - `DELETE /blocks/{id}` is irreversible. An accidentally archived block cannot be restored through the API — re-add it manually in Notion.
+- Page markdown `PATCH` may return `invalid_request_url` with `Notion-Version: 2025-09-03`; retry with `2022-06-28` before treating it as a hard failure.
+- Database operations (`/databases/{id}/query`, creating rows via `POST /pages`) require `Notion-Version: 2022-06-28`; `2025-09-03` returns `invalid_request_url` for those endpoints on this token.

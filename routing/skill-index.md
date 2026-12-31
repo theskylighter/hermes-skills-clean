@@ -3,7 +3,7 @@
 Generated from the local Hermes runtime by `scripts/sync_publishable_from_runtime.py`.
 Paths are repository-relative and safe to publish.
 
-Total active published skills: 119
+Total active published skills: 122
 
 | Route | Path | Description |
 |---|---|---|
@@ -66,6 +66,7 @@ Total active published skills: 119
 | `omniroute-web-backend` | `skills/omniroute-web-backend/SKILL.md` | "Route Hermes web search/extract via local OmniRoute gateway." |
 | `personal-life-coach` | `skills/personal-life-coach/SKILL.md` | "Personal AI life coach & tracking system for USER_NAME — integrates Notion NEXT-X-Years goals, daily routine, deadline tracker, and adaptive nudges." |
 | `airtable` | `skills/productivity/airtable/SKILL.md` | Airtable REST API via curl. Records CRUD, filters, upserts. |
+| `book-tracking` | `skills/productivity/book-tracking/SKILL.md` | "Sync book reading between Notion Books DB and Hardcover." |
 | `box` | `skills/productivity/box/SKILL.md` | Box manages cloud files, sharing, search, and metadata. |
 | `career-pivot-roadmap` | `skills/productivity/career-pivot-roadmap/SKILL.md` | Build click-and-do career pivot roadmap for India. |
 | `design-resource-curation` | `skills/productivity/design-resource-curation/SKILL.md` | Extract design resources from social media into Obsidian. |
@@ -73,6 +74,7 @@ Total active published skills: 119
 | `document-to-action-items` | `skills/productivity/document-to-action-items/SKILL.md` | "Extract cited obligations, deadlines, tasks from documents." |
 | `docx` | `skills/productivity/docx/SKILL.md` | Create, read, edit, template, and review Word .docx files. |
 | `financial-statement-analysis` | `skills/productivity/financial-statement-analysis/SKILL.md` | Analyze credit card PDFs into spending reports with charts. |
+| `github-watch-alerts` | `skills/productivity/github-watch-alerts/SKILL.md` | "Use when tracking GitHub releases and pull-request changes." |
 | `google-workspace` | `skills/productivity/google-workspace/SKILL.md` | "Gmail, Calendar, Drive, Docs, Sheets via gws CLI or Python." |
 | `itinerary-pdf-generator` | `skills/productivity/itinerary-pdf-generator/SKILL.md` | "Generate pixel-perfect travel itinerary PDFs matching Trek Shrek design system, with genuine location research and image fetching." |
 | `kite-cli-automation` | `skills/productivity/kite-cli-automation/SKILL.md` | "Use when automating Zerodha Kite accounts via kite CLI." |
@@ -120,6 +122,7 @@ Total active published skills: 119
 | `google_weather` | `skills/travel/google_weather/SKILL.md` | "Query real-time weather and conditions for any location using the Google Weather API." |
 | `indian-trip-planner` | `skills/travel/indian-trip-planner/SKILL.md` | "Evidence-based Indian trip planner: multi-dest itineraries, IRCTC/state-bus transit, google_places + google_weather verification, and commonly-ignored facto... |
 | `tv-home-theatre-india-buyer` | `skills/tv-home-theatre-india-buyer/SKILL.md` | "TV and home theatre buying guide for India markets." |
+| `verified-beginner-guide-creation` | `skills/verified-beginner-guide-creation/SKILL.md` | Create verified beginner guides with real links and audits. |
 | `video-frame-text-extraction` | `skills/video-frame-text-extraction/SKILL.md` | "Use when user wants text read from video frames." |
 | `vox-reel-maker` | `skills/vox-reel-maker/SKILL.md` | "Create Vox-style animated reels with Claude using the @naometzger workflow: reference study → layered scenes → green-screen cutouts → nano banana images → a... |
 | `web-form-automation` | `skills/web-form-automation/SKILL.md` | Web form automation pitfalls and best practices. |

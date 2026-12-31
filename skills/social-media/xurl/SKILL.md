@@ -61,8 +61,8 @@ curl -fsSL https://raw.githubusercontent.com/xdevplatform/xurl/main/install.sh |
 # Homebrew (macOS)
 brew install --cask xdevplatform/tap/xurl
 
-# npm
-npm install -g @xdevplatform/xurl
+# npm (no-sudo: installs the binary into ~/.local/bin, usually already on PATH)
+npm install -g @xdevplatform/xurl --prefix ~/.local
 
 # Go
 go install github.com/xdevplatform/xurl@latest
@@ -77,11 +77,15 @@ xurl auth status
 
 If `xurl` is installed but `auth status` shows no apps or tokens, the user needs to complete auth manually — see the next section.
 
+A npm `allowScripts` warning that the `@xdevplatform/xurl` postinstall (`node install.js`) did not run does not by itself mean a broken install — the binary can still land and work. Test `xurl --version` first; only run `npm approve-scripts @xdevplatform/xurl` (or reinstall by another method) if the binary is missing or errors.
+
 ---
 
 ## One-Time User Setup (user runs these outside the agent)
 
 These steps must be performed by the user directly, NOT by the agent, because they involve pasting secrets. Direct the user to this block; do not execute it for them.
+
+> **TTY-assisted auth (preferred over "run it yourself in another terminal").** Open a persistent TTY (a pilot session running a plain shell), hand the user the attach command, and have them type every secret-bearing command in that TTY. Secrets never enter chat and never appear in agent tool output; afterwards the agent verifies with credential-free commands only (`xurl auth status`, token values filtered out of what is printed back). This keeps the setup inside the session while honoring the secret-safety rules.
 
 1. Create or open an app at https://developer.x.com/en/portal/dashboard
 2. Set the redirect URI to `http://localhost:8080/callback`
@@ -393,7 +397,7 @@ xurl --app staging /2/users/me             # one-off against staging
 1. Verify prerequisites: `xurl --help` and `xurl auth status`.
 2. Before using `xurl search`, check intent. Reach for it when the task needs actual post objects, authenticated account context, or leads into an X write action — it is the right surface when the user wants posts they can engage with, not just a summary of a topic.
 3. **Check default app has credentials.** Parse the `auth status` output. The default app is marked with `▸`. If the default app shows `oauth2: (none)` but another app has a valid oauth2 user, tell the user to run `xurl auth default <that-app>` to fix it. This is the most common setup mistake — the user added an app with a custom name but never set it as default, so xurl keeps trying the empty `default` profile.
-4. If auth is missing entirely, stop and direct the user to the "One-Time User Setup" section — do NOT attempt to register apps or pass secrets yourself.
+4. If auth is missing entirely, stop and direct the user to the "One-Time User Setup" section — do NOT attempt to register apps or pass secrets yourself. The "TTY-assisted auth" note above is the preferred way to hand that setup over.
 5. Start with a cheap read (`xurl whoami`, `xurl user @handle`, `xurl search ... -n 3`) to confirm reachability.
 6. Confirm the target post/user and the user's intent before any write action (post, reply, like, repost, DM, follow, block, delete).
 7. Only the `xurl` command output (or the raw X API response) proves that a state-changing X action happened. Never report a write as done based on any other source — search results, summaries, or prior context.

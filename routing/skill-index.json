@@ -532,6 +532,15 @@
   },
   {
     "category": "productivity",
+    "description": "\"Sync book reading between Notion Books DB and Hardcover.\"",
+    "name": "book-tracking",
+    "original_path_key": "productivity/book-tracking",
+    "path": "skills/productivity/book-tracking/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
     "description": "Box manages cloud files, sharing, search, and metadata.",
     "name": "box",
     "original_path_key": "productivity/box",
@@ -590,6 +599,15 @@
     "name": "financial-statement-analysis",
     "original_path_key": "productivity/financial-statement-analysis",
     "path": "skills/productivity/financial-statement-analysis/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "productivity",
+    "description": "\"Use when tracking GitHub releases and pull-request changes.\"",
+    "name": "github-watch-alerts",
+    "original_path_key": "productivity/github-watch-alerts",
+    "path": "skills/productivity/github-watch-alerts/SKILL.md",
     "security_review": true,
     "triggers": []
   },
@@ -1013,6 +1031,15 @@
     "name": "tv-home-theatre-india-buyer",
     "original_path_key": "tv-home-theatre-india-buyer",
     "path": "skills/tv-home-theatre-india-buyer/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "verified-beginner-guide-creation",
+    "description": "Create verified beginner guides with real links and audits.",
+    "name": "verified-beginner-guide-creation",
+    "original_path_key": "verified-beginner-guide-creation",
+    "path": "skills/verified-beginner-guide-creation/SKILL.md",
     "security_review": true,
     "triggers": []
   },

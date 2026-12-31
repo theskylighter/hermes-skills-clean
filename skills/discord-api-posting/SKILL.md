@@ -146,10 +146,8 @@ Read the result before attributing a failure: `404 Unknown Channel` is an id pro
 - **`discord` tool cannot send** — do not attempt `send_message` or similar on the `discord` tool; it does not exist. The tool only has `fetch_messages` and `create_thread`.
 - **A `404` is not proof the channel is gone.** Long numeric ids are transcribed by hand and a two-digit transposition produces the same error as a deleted channel. Re-verify the id against the API — and re-check your own earlier copy of it — before telling the user their channel no longer exists.
 - **`1010 Unknown Account`** on `/@me` means the bot token itself is invalid or revoked, not a permissions problem. Reissue the token rather than re-inviting the bot or editing permissions.
-
-## References
-
-- [Discord Developer Docs: Create Message](https://discord.com/developers/docs/resources/channel#create-message) — full API schema including embeds, components, and filing parameters.
+- **`DISCORD_UPLOAD_CONTENT` is a bash double-quoted string**: backticks and `$(...)` in the content execute as commands (noise like "`command not found`" per filename line) and unescaped quotes abort the send. For rich markdown bodies, POST via the curl JSON route with `jq -n --arg c "$TEXT" '{content: $c}'` instead. `discord_upload.py` needs ≥1 file argument — for a text-only message, always use the curl route.
+- **10-attachment limit**: Discord rejects >10 attachments per message (400 `Must be 10 or fewer in length`). Batch uploads in groups of ≤10.
 
 ---
 
@@ -287,24 +285,48 @@ DISCORD_UPLOAD_CONTENT="Reaction GIF" \
 - **GIF URL vs file**: Sending a GIF URL as message content produces a link, not an embedded GIF. Always download → upload.
 - **Attachment verification**: After upload, check `fetch_messages` for non-empty `attachments` array before confirming delivery.
 - **Gateway venv path changes** across Hermes restarts — discover it dynamically or verify the hardcoded path still works.
-- **Tuning ceiling**: post-hoc pitch bends (resampling the tail of a fragment) and extreme blend
-  alphas (>1.5) / slow speeds (<0.75) make Kokoro's output distort and crack — the user rejects these.
-  Prefer per-fragment speed/gain/pause and prosody-half blending within the safe range.
-- **`DISCORD_UPLOAD_CONTENT` is a bash double-quoted string**: backticks and `$(...)` in the content
-  execute as commands (noise like "`command not found`" per filename line) and unescaped quotes abort
-  the send. For rich markdown bodies, POST via the curl JSON route with
-  `jq -n --arg c "$TEXT" '{content: $c}'` instead. `discord_upload.py` needs ≥1 file argument — for a
-  text-only message, always use the curl route.
-- **10-attachment limit**: Discord rejects >10 attachments per message (400 `Must be 10 or fewer in
-  length`). Batch uploads in groups of ≤10.
+- **Tuning ceiling**: post-hoc pitch bends (resampling the tail of a fragment) and extreme blend alphas (>1.5) / slow speeds (<0.75) make Kokoro's output distort and crack — the user rejects these. Prefer per-fragment speed/gain/pause and prosody-half blending within the safe range.
+- **`DISCORD_UPLOAD_CONTENT` is a bash double-quoted string**: backticks and `$(...)` in the content execute as commands (noise like "`command not found`" per filename line) and unescaped quotes abort the send. For rich markdown bodies, POST via the curl JSON route with `jq -n --arg c "$TEXT" '{content: $c}'` instead. `discord_upload.py` needs ≥1 file argument — for a text-only message, always use the curl route.
+- **10-attachment limit**: Discord rejects >10 attachments per message (400 `Must be 10 or fewer in length`). Batch uploads in groups of ≤10.
 
-### Incoming Voice Messages (Transcription)
+---
 
-When the user sends a Discord voice message (Opus/OGG), transcribe with `voxtype`:
+## Incoming Voice Messages (Transcription)
+
+**Pipeline:** Discord voice (Opus/OGG) → ffmpeg → WAV 16kHz mono → STT → text.
+
+**Convert to WAV** (both engines need 16 kHz mono PCM):
 ```bash
-# Convert Discord OGG to WAV 16kHz mono
-ffmpeg -i input.ogg -ar 16000 -ac 1 /tmp/voice.wav
-# Transcribe (local whisper.cpp, fully offline)
+ffmpeg -y -loglevel error -i input.ogg -ar 16000 -ac 1 /tmp/voice.wav
+```
+
+**Choose the engine:**
+| Clip type | Engine | Pack / config | Notes |
+|---|---|---|---|
+| English | voxtype (whisper large-v3-turbo) | `language=en` | Best English proper nouns (Zerodha, Kite, Nifty). 1.6 GB model; ~15 s/clip. |
+| Hindi / Hinglish | tinyasr | `hi-mr-ur` pack | Correct Devanagari + Hinglish mixed script. ~32 MiB pack; ~1 s/clip after 7–9 s load. |
+| English + Indic mixed | tinyasr | `en-es-it-pt` | Garbles proper nouns — avoid for English-heavy clips. |
+
+**voxtype (whisper):**
+```bash
 voxtype transcribe /tmp/voice.wav
 ```
-`voxtype` is at `/usr/bin/voxtype`. The pipeline: Discord voice → ffmpeg → voxtype → text.
+Pitfall: voxtype's default config is `language=en` — it transcribes Hindi as English translation rather than Devanagari text. Check `voxtype config` before transcribing non-English clips; it won't emit the original script.
+
+**tinyasr** (Telegram's on-device ASR, ~60M-param INT4 Zipformer per language):
+```bash
+/usr/bin/python3 -c "
+from tinyasr import Model
+m = Model('hi-mr-ur')   # model ID is the regional bundle, not a single language code
+r = m.transcribe('/tmp/voice.wav')
+print(r.text)
+"
+```
+- Install: `/usr/bin/python3 -m pip install --user --break-system-packages --only-binary=:all: tinyasr` (PEP 668 on this system).
+- First load downloads the pack (~32 MiB) + Silero VAD and checksum-verifies the cache; later runs reuse it. Use `offline=True` / `--offline` to block downloads.
+- Model IDs are regional bundles (`en-es-it-pt`, `hi-mr-ur`, `bn`, `ta-te-kn-ml`, …), not bare language codes — `Model('en')` fails; list them with `tinyasr models`.
+- Streaming API (`Model.stream`) accepts raw 16 kHz mono PCM chunks (≤1 s per push, 5 min per session); `transcribe` handles full files. No microphone capture, no remote URLs, no translation or diarization.
+
+**Accuracy:** tinyasr matches whisper on Hindi/Hinglish but garbles English proper nouns ("Zerodha Kite" → "Zirotha Kai"). whisper still wins English names; tinyasr wins Indic and size/speed.
+
+**Delivery:** voice replies go to the same Discord thread as a Kokoro TTS audio attachment (see Voice Responses above), not played locally.

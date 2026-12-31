@@ -15,7 +15,7 @@ For an exhaustive machine-readable list, use `routing/skill-index.json`; for hum
 
 | Category | Skills |
 |---|---:|
-| `productivity` | 22 |
+| `productivity` | 24 |
 | `software-development` | 15 |
 | `creative` | 11 |
 | `research` | 10 |
@@ -51,6 +51,7 @@ For an exhaustive machine-readable list, use `routing/skill-index.json`; for hum
 | `self-improving-briefing` | 1 |
 | `subject-primer-builder` | 1 |
 | `tv-home-theatre-india-buyer` | 1 |
+| `verified-beginner-guide-creation` | 1 |
 | `video-frame-text-extraction` | 1 |
 | `vox-reel-maker` | 1 |
 | `web-form-automation` | 1 |

@@ -15,6 +15,10 @@ metadata:
 
 Use when a task needs findings verified across diverse origins (official docs, community reports, code, video).
 
+## STT model research note
+When evaluating ASR models for the Discord voice pipeline, the TinyASR research established the pattern: verify on GitHub + HF model card + independent analysis, benchmark on real-format audio (16 kHz mono WAV matching Discord Opus→WAV conversion), then wire into Hermes gateway STT command provider — not voxtype (0.6.4 lacks the CLI hook). See speech-to-text-transcription skill.
+
+
 ## When to Use
 
 - Research questions with >1 valid answer source
@@ -109,6 +113,7 @@ ffmpeg -i video.mp4 -vf "fps=2" frames/frame_%04d.png
 - **Summarizers cannot fill derivations; bounded equation-to-equation prompts can.** For the derivation gap specifically, quote the two expressions and ask for every intermediate step, each named identity, and the symbol's definition. Add an explicit "don't skip steps even if they seem obvious" — models compress algebra by default because they assume a competent reader, and that instruction is load-bearing, not politeness. Purpose-built inline explainers help but vary in precision and are often paywalled. Notation degrades under translation: keep math in standard LaTeX and technical terms untranslated, or symbols get paraphrased into words and the binding is lost.
 - **Packaging journey as interview story.** When researching "people like me who made it," a candidate's career summary (titles, salary timeline, company names) is NOT interview depth. Interview depth is what they were asked, what they answered, what projects they drilled into, what they said in the room. Always extract the interview transcript depth — the actual questions and answers — not just the career arc. A salary journey without the interview content is a packaged summary, not research.
 - **A delegated agent's summary is a secondary source, not a verified finding.** Subagents characterise entities by reputation ("a well-regarded 8-week course", "a popular framework") and that characterisation is usually copied from blog roundups rather than measured. Before a delegated claim reaches a user-facing artifact, re-verify its load-bearing specifics at the primary source — pull live `gh api repos/<owner>/<name>` for stars, forks, licence, creation and last-push date rather than trusting prose. A repo presented as community-validated can be a company course-companion with one star and zero forks, and an expert reviewer catches that instantly. The same sweep typically turns up roundups citing stale counts and repos that 404 — which is itself the reason to check.
+- **Verify a repo's license from the LICENSE file, not from READMEs or press coverage.** GitHub's API reports any nonstandard license (e.g. PolyForm Noncommercial) as just `Other`, README license lines and third-party articles go stale after a relicensing, and the two often contradict. Read the file itself — `gh api repos/<owner>/<name>/license --jq .content | base64 -d | head -5` — before telling a user what they may do with the software; a PolyForm Noncommercial license is free for personal/academic use but paid for business, unlike the permissive license the README still names.
 - **Seed a retried delegation with what you already learned.** When a research subagent dies on a transient upstream error, re-dispatch passing your partial findings in `context` so it verifies and extends rather than redoing the sweep from zero — and so its corrections land against your existing draft rather than a fresh one.
 - **Single-source synthesis.** Writing a claim from 1 community report = rumor. Demand a confirming source for anything a user will act on.
 - **Platform drift.** Recruitment platforms change (CoCubes → HackerRank → HireVue). Date-tag every claim; present the most recent confirmed platform as current.
@@ -127,6 +132,20 @@ ffmpeg -i video.mp4 -vf "fps=2" frames/frame_%04d.png
 python ~/.hermes/skills/research/grounded-citations/scripts/sources.py \
   verify report.md --min-coverage 0.5 --evidence
 ```
+
+## ASR model research (speech-to-text-transcription)
+When evaluating ASR models for the Discord voice pipeline, the TinyASR research established the pattern:
+- Verify on GitHub + HF model card + independent analysis (3+ sources)
+- Benchmark on real-format audio: 16 kHz mono WAV matching Discord Opus→WAV conversion
+- Wire into Hermes gateway STT command provider — **not voxtype** (0.6.4 lacks the CLI hook; 1.4.4 needed for `whisper.mode="cli"`)
+- Keep whisper as fallback (wins on proper nouns); TinyASR wins on speed (~10×) and Hindi/Hinglish
+- English-first default pack: `en-es-it-pt`; Hindi/Hinglish: `hi-mr-ur`
+
+---
+
+## See Also
+- speech-to-text-transcription skill (STT integration procedure, pitfalls, config wiring) — skill creation via skill_manage `create` was blocked in this session; learnings captured here and in conversation history
+
 
 ## GitHub API Alternatives
 

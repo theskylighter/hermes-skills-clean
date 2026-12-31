@@ -25,6 +25,7 @@ Use when you need to read public X/Twitter posts, replies, or profiles without a
 **anonviewer.net** — the only reliable anonymous viewer currently operational.
 - URL: `https://anonviewer.net/`
 - No login required, no rate limits observed
+- May interpose a human-verification wall ("Quick verification… Verifying…") that returns only homepage boilerplate instead of the tweet — detection and fallback under Pitfalls
 - Supports tweet URLs, usernames, hashtags
 - Renders replies in chronological order
 - Has "Load More Comments" pagination
@@ -75,6 +76,7 @@ Use when you need to read public X/Twitter posts, replies, or profiles without a
 - **Content parsing** — anonviewer returns plain text with format: `username\n@handle\n·\ntimestamp\n\n@ansy☆ URL` — extract URLs with regex after each reply block
 - **Starlink/ads appear in replies** — filter out known promotional accounts (Starlink, Interactive Brokers, PlayBookTrades, LunaRoute)
 - **Rate limits** — none observed on anonviewer, but respect the service
+- **Verification wall fallback.** anonviewer sometimes serves a "Quick verification / Verifying…" human check; the page then returns only homepage boilerplate (FAQ and feature text, no tweet content). Detect it by grepping the extracted `innerText` for homepage-only markers ("What is AnonViewer", "How to Use") with no tweet handle present. Once confirmed, do not retry in the same session — fall back to `web_search` with `site:x.com <query>` to collect post URLs plus snippet text (snippets carry the post's opening lines, usually enough to mine use cases), or use `xurl search` if the xurl CLI is authed.
 
 ## Output Format
 
