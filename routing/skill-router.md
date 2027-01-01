@@ -17,10 +17,10 @@ For an exhaustive machine-readable list, use `routing/skill-index.json`; for hum
 |---|---:|
 | `productivity` | 24 |
 | `software-development` | 15 |
+| `research` | 13 |
 | `creative` | 11 |
-| `research` | 10 |
 | `autonomous-ai-agents` | 9 |
-| `devops` | 6 |
+| `devops` | 7 |
 | `apple` | 4 |
 | `media` | 4 |
 | `travel` | 3 |
@@ -35,6 +35,7 @@ For an exhaustive machine-readable list, use `routing/skill-index.json`; for hum
 | `daily-task-management` | 1 |
 | `discord-api-posting` | 1 |
 | `discord-quiz-integration` | 1 |
+| `folder-metadata-generator` | 1 |
 | `hermes-skills-publishing` | 1 |
 | `image-text-transcription` | 1 |
 | `indian-fashion-buyer` | 1 |

@@ -55,6 +55,7 @@ Use when you need to read public X/Twitter posts, replies, or profiles without a
    ```
 
 3. **Extract content**
+   First screen for the verification wall: if `document.body.innerText` contains "What is AnonViewer" or "How to Use" with no tweet handle present, stop — anonviewer is blocked; jump to the Auth-free API fallback in Pitfalls. Otherwise:
    ```python
    content = js("document.body.innerText")
    ```
@@ -77,6 +78,10 @@ Use when you need to read public X/Twitter posts, replies, or profiles without a
 - **Starlink/ads appear in replies** — filter out known promotional accounts (Starlink, Interactive Brokers, PlayBookTrades, LunaRoute)
 - **Rate limits** — none observed on anonviewer, but respect the service
 - **Verification wall fallback.** anonviewer sometimes serves a "Quick verification / Verifying…" human check; the page then returns only homepage boilerplate (FAQ and feature text, no tweet content). Detect it by grepping the extracted `innerText` for homepage-only markers ("What is AnonViewer", "How to Use") with no tweet handle present. Once confirmed, do not retry in the same session — fall back to `web_search` with `site:x.com <query>` to collect post URLs plus snippet text (snippets carry the post's opening lines, usually enough to mine use cases), or use `xurl search` if the xurl CLI is authed.
+- **Auth-free API fallback (anonviewer fully blocked).** X serves two unauthenticated endpoints:
+  1. `https://publish.twitter.com/oembed?url=<urlencoded tweet url>` → JSON with `html` (tweet text), `author_name`, `author_url`, `created_at`. Read via `web_extract`; no login or JS needed. Use this to recover the post text.
+  2. For media: open `https://platform.twitter.com/embed/Tweet.html?id=<tweet_id>` in `browser_exec`, wait ~8s for the widget, then `performance.getEntriesByType('resource')` and take the `cdn.syndication.twimg.com/tweet-result?id=<id>&lang=en&token=<...>` entry. Fetch that exact URL from the embed page context (`fetch` inside `js()`) to get full Tweet JSON including `mediaDetails[].media_url_https`. Download media directly from `pbs.twimg.com`. The token is bound to that page load — re-grab it from a fresh embed load if the request returns 403.
+  Why: the syndication endpoint rejects unauthenticated fetches with 403; issuing the request from the embed page's own origin carries the required cookies/headers, so the token plus page origin is what unlocks the media list.
 
 ## Output Format
 

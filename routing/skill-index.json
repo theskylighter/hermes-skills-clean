@@ -316,6 +316,15 @@
   },
   {
     "category": "devops",
+    "description": "Use when deploying a static site via an authenticated CLI.",
+    "name": "static-site-deployment",
+    "original_path_key": "devops/static-site-deployment",
+    "path": "skills/devops/static-site-deployment/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "devops",
     "description": "\"Use when the user asks about system health, what's broken/failing on the laptop, crash-looping services, silent errors, disk space, or 'last night's audit'. Reads the nightly sysaudit report.\"",
     "name": "sysaudit",
     "original_path_key": "devops/sysaudit",
@@ -365,6 +374,15 @@
     "name": "himalaya",
     "original_path_key": "email/himalaya",
     "path": "skills/email/himalaya/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "folder-metadata-generator",
+    "description": "\"Navigate or generate per-folder .okf metadata for agents.\"",
+    "name": "folder-metadata-generator",
+    "original_path_key": "folder-metadata-generator",
+    "path": "skills/folder-metadata-generator/SKILL.md",
     "security_review": true,
     "triggers": []
   },
@@ -748,6 +766,15 @@
   },
   {
     "category": "research",
+    "description": "Use when running coding tasks through an AI factory via CLI.",
+    "name": "ai-software-factory",
+    "original_path_key": "research/ai-software-factory",
+    "path": "skills/research/ai-software-factory/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "research",
     "description": "\"Search arXiv papers by keyword, author, category, or ID.\"",
     "name": "arxiv",
     "original_path_key": "research/arxiv",
@@ -770,6 +797,15 @@
     "name": "daily-research-brief",
     "original_path_key": "research/daily-research-brief",
     "path": "skills/research/daily-research-brief/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "research",
+    "description": "\"Software factory: turn GitHub issues into pull requests\"",
+    "name": "factory",
+    "original_path_key": "research/factory",
+    "path": "skills/research/factory/SKILL.md",
     "security_review": true,
     "triggers": []
   },
@@ -806,6 +842,15 @@
     "name": "portfolio-discovery-source-extraction",
     "original_path_key": "research/portfolio-discovery-source-extraction",
     "path": "skills/research/portfolio-discovery-source-extraction/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "research",
+    "description": "Use for app/product UX review. Runs psychology checklist.",
+    "name": "product-psychology-principles",
+    "original_path_key": "research/product-psychology-principles",
+    "path": "skills/research/product-psychology-principles/SKILL.md",
     "security_review": true,
     "triggers": []
   },

@@ -3,7 +3,7 @@
 Generated from the local Hermes runtime by `scripts/sync_publishable_from_runtime.py`.
 Paths are repository-relative and safe to publish.
 
-Total active published skills: 122
+Total active published skills: 127
 
 | Route | Path | Description |
 |---|---|---|
@@ -42,12 +42,14 @@ Total active published skills: 122
 | `desktop-otp-login` | `skills/devops/desktop-otp-login/SKILL.md` | "Use when signing in with an emailed code on screen." |
 | `oom-gpu-memory-guard` | `skills/devops/oom-gpu-memory-guard/SKILL.md` | "Use when a system freeze/OOM occurs on a low-VRAM GPU." |
 | `sdlc-review` | `skills/devops/sdlc-review/SKILL.md` | Review Kanban handoffs and route verified outcomes. |
+| `static-site-deployment` | `skills/devops/static-site-deployment/SKILL.md` | Use when deploying a static site via an authenticated CLI. |
 | `sysaudit` | `skills/devops/sysaudit/SKILL.md` | "Use when the user asks about system health, what's broken/failing on the laptop, crash-looping services, silent errors, disk space, or 'last night's audit'.... |
 | `weekly-activity-pusher` | `skills/devops/weekly-activity-pusher/SKILL.md` | "Maintain the weekly event-nudge cron agent." |
 | `discord-api-posting` | `skills/discord-api-posting/SKILL.md` | "Send Discord messages via API when Hermes tools lack send." |
 | `discord-quiz-integration` | `skills/discord-quiz-integration/SKILL.md` | "Add Discord poll+reveal to daily quiz cron scripts." |
 | `email-inbox-triage` | `skills/email/email-inbox-triage/SKILL.md` | "Triage an inbox: prioritize threads, draft replies safely." |
 | `himalaya` | `skills/email/himalaya/SKILL.md` | "Himalaya CLI: IMAP/SMTP email from terminal." |
+| `folder-metadata-generator` | `skills/folder-metadata-generator/SKILL.md` | "Navigate or generate per-folder .okf metadata for agents." |
 | `hermes-skills-publishing` | `skills/hermes-skills-publishing/SKILL.md` | Publish Hermes skills to GitHub with PII sanitization. |
 | `image-text-transcription` | `skills/image-text-transcription/SKILL.md` | "Read text from images" |
 | `indian-fashion-buyer` | `skills/indian-fashion-buyer/SKILL.md` | "Indian fashion and clothing buying assistant with trusted Indian platforms only — no aggregator or unverified sites." |
@@ -90,13 +92,16 @@ Total active published skills: 122
 | `weekly-review-planning` | `skills/productivity/weekly-review-planning/SKILL.md` | "Weekly reset: commitments, stalled work, next-week plan." |
 | `xlsx` | `skills/productivity/xlsx/SKILL.md` | Create, read, edit Excel .xlsx workbooks and CSVs. |
 | `academic-defense-guide-generation` | `skills/research/academic-defense-guide-generation/SKILL.md` | Map papers to project mechanisms for defense guides. |
+| `ai-software-factory` | `skills/research/ai-software-factory/SKILL.md` | Use when running coding tasks through an AI factory via CLI. |
 | `arxiv` | `skills/research/arxiv/SKILL.md` | "Search arXiv papers by keyword, author, category, or ID." |
 | `competitor-news-monitor` | `skills/research/competitor-news-monitor/SKILL.md` | "Watch named companies for material news; cited digests." |
 | `daily-research-brief` | `skills/research/daily-research-brief/SKILL.md` | "Use when running the daily AI research digest cron." |
+| `factory` | `skills/research/factory/SKILL.md` | "Software factory: turn GitHub issues into pull requests" |
 | `grounded-citations` | `skills/research/grounded-citations/SKILL.md` | "Ground answers and documents in cited, verifiable sources." |
 | `llm-wiki` | `skills/research/llm-wiki/SKILL.md` | "Karpathy's LLM Wiki: build/query interlinked markdown KB." |
 | `multi-source-research` | `skills/research/multi-source-research/SKILL.md` | "Multi-source research: fan out, verify 3+, synthesize." |
 | `portfolio-discovery-source-extraction` | `skills/research/portfolio-discovery-source-extraction/SKILL.md` | Extract portfolios from social posts and find GitHub source. |
+| `product-psychology-principles` | `skills/research/product-psychology-principles/SKILL.md` | Use for app/product UX review. Runs psychology checklist. |
 | `reading-public-notion-pages` | `skills/research/reading-public-notion-pages/SKILL.md` | "Read public Notion pages when extraction misses the body." |
 | `twitter-x-content-extraction` | `skills/research/twitter-x-content-extraction/SKILL.md` | Extract tweets/replies from X/Twitter via anonviewer.net. |
 | `self-improving-briefing` | `skills/self-improving-briefing/SKILL.md` | "Self-improving research briefing agent that learns your signal-vs-noise preferences from labeled data and recursively improves via an optimizer agent." |

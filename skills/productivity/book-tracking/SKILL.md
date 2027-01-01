@@ -51,6 +51,8 @@ query($q:String!){ search(query:$q, query_type:"book", per_page:10) { results er
 `results` is `jsonb`; navigate `results.hits[].document`. Fields: `id`, `title`, `author_names`, `pages`, `isbns`, `release_year`.
 
 **Pitfall:** `search` can match wrong editions — study guides, non-ASCII translations, or wrong-author entries. Always verify `author_names` contains the expected author, `title.isascii()` is true for English books, and prefer the hit with highest fuzzy score (≥0.80).
+**Pitfall:** Hardcover search can return empty `results` on the first attempt for a valid title. Retry the same query up to 3 times with ~1.5s backoff before concluding no match exists — an empty hit list is not a "not found" signal.
+**Pitfall:** Before `insert_user_book`, check `me { user_books { book_id book { title } } }` to avoid creating a duplicate row for a book already in the library.
 
 ### Step 3 — Insert a book into Hardcover library
 
