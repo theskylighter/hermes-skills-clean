@@ -217,14 +217,16 @@ Never create a live-scheduled job in the same turn you build it. The default wor
 
 **Why:** a job armed before its payload has been reviewed can deliver wrong or sensitive content to a channel before anyone has seen it, and `paused=True` costs nothing. A `paused_reason` also makes the parked state self-explanatory when the user or a later session lists jobs. Fabricated example output presented as "what it will look like" is indistinguishable from a real result and destroys trust the moment the real run differs.
 
-## Credential Expiry in no_agent Scripts
+## Expected-failure handling in no_agent scripts
 
-A `no_agent` script whose upstream session/token can expire (an API token that lapses daily, an OAuth grant, a rotated key) should **print a one-line human nudge and exit 0**, not fail.
+A `no_agent` script should treat any routine, expected condition — an expired API token, an unreachable bulb or other hardware, a dead network, a rate-limited endpoint — as a **nudge-and-exit-0**, not a failure.
 
-- Correct: `X session expired. Run: <login command>` on stdout, `exit 0`.
-- Wrong: a traceback, a stale cached figure, or `exit 1`.
+- Correct: `Bulb 192.168.1.100 unreachable — skipping write (retries next tick)` on stdout, `exit 0`. Or `X session expired. Run: <login command>`, `exit 0`.
+- Wrong: a full traceback, a stale cached figure, or `exit 1` for a condition that will likely resolve on the next tick.
 
-**Why:** an expired session is a routine, expected condition. Exiting non-zero turns it into a failure alert on every single run until the user happens to log in, which trains everyone to ignore the alerts. Reserve non-zero exits for genuine breakage. The corollary is that the script must never print a remembered value when it cannot fetch fresh data — a stale number is worse than no number.
+**Why:** an expected condition repeats on every cron tick. Exiting non-zero turns it into a failure alert on every run until the user intervenes, which trains everyone to ignore the alerts. Reserve non-zero exits for genuine breakage (code bugs, missing files, permission errors). The corollary: the script must never print a remembered value when it cannot fetch fresh data — a stale number is worse than no number.
+
+**Examples of expected conditions:** OAuth token expiry, WiZ bulb unreachable (subnet change, bulb powered off), sunrise-sunset/Open-Meteo API downtime, rate-limit 429.
 
 ## Job Management
 
@@ -241,6 +243,8 @@ cronjob_manage(action='update', job_id='<id>', script='new_script.sh')
 - `.tick.lock` prevents duplicate ticks across processes
 - Empty stdout sends nothing (watchdog pattern)
 - `wrap_response=False` is accepted at create time and suppresses the Cronjob Response header/footer in deliveries
+
+For IoT/smart-device cron jobs (bulb discovery, graceful connection handling, IP changes), see [references/iot-hardware-cron.md](references/iot-hardware-cron.md).
 
 ## Cron Wrapper Scripts
 
@@ -259,6 +263,18 @@ fi
 ```
 
 **Pitfall — unconditional success logging:** A wrapper that runs `echo "done" >> log` regardless of exit code makes every run look successful in hindsight, even when the Python script crashed. The cron scheduler sees the wrapper's exit code (the last command in the script), so `exit $EXIT_CODE` at the end of the wrapper is what determines the cron job's `last_status`.
+
+## Diagnosing a failing no_agent cron job
+
+When a `no_agent` job shows `last_status=error` in `cronjob_manage(action='list')`:
+
+1. **Read the error.** `last_error` shows the stderr/stdout from the last run. Common signals: `No such file or directory` (missing venv or wrong interpreter), `ModuleNotFoundError` (missing package), `ConnectionError`/`TimeoutError` (unreachable host), exit code 127 (command not found).
+2. **Inspect the script/wrapper.** Read `~/.hermes/scripts/<script>` and any wrapper it calls. Check for stale venv paths, hardcoded IPs that may have changed, and wrappers that unconditionally log success.
+3. **Fix manually.** Rebuild a wiped venv, update hardcoded IPs/hosts (use library discovery for smart devices — see references/iot-hardware-cron.md), patch error handling to exit 0 on expected conditions.
+4. **Verify in foreground.** Run the wrapper/script manually. Confirm exit 0 and correct stdout.
+5. **Verify via cron.** Wait for the next scheduled tick (or fire with `cronjob_manage(action='run', job_id='<id>')`), then check `~/.hermes/cron/output/<job_id>/` for the latest `.md` — confirm `status=ok`, not `script failed`.
+
+**Pitfall:** a clean manual run does not guarantee the cron will work. Cron runs in a fresh session with a different `PATH` and environment — an interpreter found manually may not resolve under the scheduler. Prefer absolute interpreter paths in wrappers (e.g. `~/venv/bin/python3`) or the `.sh` wrapper basename pattern.
 
 ## Probabilistic Delivery
 

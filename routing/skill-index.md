@@ -3,7 +3,7 @@
 Generated from the local Hermes runtime by `scripts/sync_publishable_from_runtime.py`.
 Paths are repository-relative and safe to publish.
 
-Total active published skills: 127
+Total active published skills: 124
 
 | Route | Path | Description |
 |---|---|---|
@@ -85,7 +85,6 @@ Total active published skills: 127
 | `microsoft-office` | `skills/productivity/microsoft-office/SKILL.md` | Create, read, and edit Word, PowerPoint, and Excel files. |
 | `notion` | `skills/productivity/notion/SKILL.md` | "Notion API + ntn CLI: pages, databases, markdown, Workers." |
 | `pdf` | `skills/productivity/pdf/SKILL.md` | "PDF files: create, read, merge, fill, OCR, edit text." |
-| `places-wishlist-management` | `skills/productivity/places-wishlist-management/SKILL.md` | Sync travel places from Notion to Obsidian wishlist. |
 | `powerpoint` | `skills/productivity/powerpoint/SKILL.md` | Create, read, edit .pptx decks with python-pptx. |
 | `product-price-monitor` | `skills/productivity/product-price-monitor/SKILL.md` | "Watch product, flight, or listing prices; alert on target." |
 | `teams-meeting-pipeline` | `skills/productivity/teams-meeting-pipeline/SKILL.md` | Teams meeting summaries, job replay, Graph subscriptions. |
@@ -98,6 +97,7 @@ Total active published skills: 127
 | `daily-research-brief` | `skills/research/daily-research-brief/SKILL.md` | "Use when running the daily AI research digest cron." |
 | `factory` | `skills/research/factory/SKILL.md` | "Software factory: turn GitHub issues into pull requests" |
 | `grounded-citations` | `skills/research/grounded-citations/SKILL.md` | "Ground answers and documents in cited, verifiable sources." |
+| `industry-teardown` | `skills/research/industry-teardown/SKILL.md` | Whole-industry research via the 5-step 48-hour teardown. |
 | `llm-wiki` | `skills/research/llm-wiki/SKILL.md` | "Karpathy's LLM Wiki: build/query interlinked markdown KB." |
 | `multi-source-research` | `skills/research/multi-source-research/SKILL.md` | "Multi-source research: fan out, verify 3+, synthesize." |
 | `portfolio-discovery-source-extraction` | `skills/research/portfolio-discovery-source-extraction/SKILL.md` | Extract portfolios from social posts and find GitHub source. |
@@ -119,9 +119,6 @@ Total active published skills: 127
 | `spike` | `skills/software-development/spike/SKILL.md` | "Throwaway experiments to validate an idea before build." |
 | `systematic-debugging` | `skills/software-development/systematic-debugging/SKILL.md` | "4-phase root cause debugging: understand bugs before fixing." |
 | `test-driven-development` | `skills/software-development/test-driven-development/SKILL.md` | "TDD: enforce RED-GREEN-REFACTOR, tests before code." |
-| `test-skill` | `skills/software-development/test-skill/SKILL.md` | Test skill. |
-| `test-skill-2` | `skills/software-development/test-skill-2/SKILL.md` | Test skill 2. |
-| `test-skill-3` | `skills/software-development/test-skill-3/SKILL.md` | Test skill 3. |
 | `subject-primer-builder` | `skills/subject-primer-builder/SKILL.md` | "Build a targeted exam-prep primer for any university course." |
 | `google_places` | `skills/travel/google_places/SKILL.md` | "Google Places API: discovery engine for restaurants/attractions. Live ratings, open status, maps links." |
 | `google_weather` | `skills/travel/google_weather/SKILL.md` | "Query real-time weather and conditions for any location using the Google Weather API." |

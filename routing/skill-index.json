@@ -703,15 +703,6 @@
   },
   {
     "category": "productivity",
-    "description": "Sync travel places from Notion to Obsidian wishlist.",
-    "name": "places-wishlist-management",
-    "original_path_key": "productivity/places-wishlist-management",
-    "path": "skills/productivity/places-wishlist-management/SKILL.md",
-    "security_review": true,
-    "triggers": []
-  },
-  {
-    "category": "productivity",
     "description": "Create, read, edit .pptx decks with python-pptx.",
     "name": "powerpoint",
     "original_path_key": "productivity/powerpoint",
@@ -815,6 +806,15 @@
     "name": "grounded-citations",
     "original_path_key": "research/grounded-citations",
     "path": "skills/research/grounded-citations/SKILL.md",
+    "security_review": true,
+    "triggers": []
+  },
+  {
+    "category": "research",
+    "description": "Whole-industry research via the 5-step 48-hour teardown.",
+    "name": "industry-teardown",
+    "original_path_key": "research/industry-teardown",
+    "path": "skills/research/industry-teardown/SKILL.md",
     "security_review": true,
     "triggers": []
   },
@@ -1004,33 +1004,6 @@
     "name": "test-driven-development",
     "original_path_key": "software-development/test-driven-development",
     "path": "skills/software-development/test-driven-development/SKILL.md",
-    "security_review": true,
-    "triggers": []
-  },
-  {
-    "category": "software-development",
-    "description": "Test skill.",
-    "name": "test-skill",
-    "original_path_key": "software-development/test-skill",
-    "path": "skills/software-development/test-skill/SKILL.md",
-    "security_review": true,
-    "triggers": []
-  },
-  {
-    "category": "software-development",
-    "description": "Test skill 2.",
-    "name": "test-skill-2",
-    "original_path_key": "software-development/test-skill-2",
-    "path": "skills/software-development/test-skill-2/SKILL.md",
-    "security_review": true,
-    "triggers": []
-  },
-  {
-    "category": "software-development",
-    "description": "Test skill 3.",
-    "name": "test-skill-3",
-    "original_path_key": "software-development/test-skill-3",
-    "path": "skills/software-development/test-skill-3/SKILL.md",
     "security_review": true,
     "triggers": []
   },
